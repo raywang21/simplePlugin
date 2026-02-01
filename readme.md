@@ -1,10 +1,14 @@
 
+# 编译插件
+./gradlew clean build
+
 # 拷贝windows下的文件到wsl2中的docker：
 ## 在wsl2中执行
 docker cp /mnt/d/RayWang250717/JavaProjects/BackEnd/simplePlugin/build/distributions/simplePlugin-1.0.zip opensearch2.19.4:/usr/share/opensearch/
 注意：Windows 路径中的反斜杠 \ 要换成正斜杠 /，且去掉盘符后的冒号（C:\ → /mnt/c/）。
 ## 进入docker中验证
 docker exec -it opensearch2.19.4 bash
+
 docker exec -it opensearch2.19.4 ls /usr/share/opensearch/
 
 ## 安装插件
@@ -18,6 +22,16 @@ docker logs opensearch2.19.4
 
 ## 卸载插件：
 bin/opensearch-plugin remove helloworld
+
+
+## 便捷更新插件程序
+docker cp /mnt/d/RayWang250717/JavaProjects/BackEnd/simplePlugin/src/main/resources/helloworldhandler.clj opensearch2.19.4:/usr/share/opensearch/plugins/helloworld
+
+docker cp /mnt/d/RayWang250717/JavaProjects/BackEnd/simplePlugin/build/libs/simplePlugin-1.0.jar opensearch2.19.4:/usr/share/opensearch/plugins/helloworld
+
+## 修改opensearch.yml
+在/usr/share/opensearch/config下面
+
 
 ## 访问插件
 GET /_plugins/helloworld
@@ -94,3 +108,28 @@ distributionSha256Sum=682b4df7fe5accdca84a4d1ef6a3a6ab096b3efd5edf7de2bd8c758d95
 它就会下载和调用正确的gradle版本，并使用现有的java版本，编译成功。
 gradle安装包缺省下载到这里：
 用户目录下\.gradle\wrapper\dists
+
+opensearch启动参数：
+[2026-01-31T15:01:35,587][INFO ][o.o.n.Node               ] [48234f9451dd] JVM arguments [-Xshare:auto, -Dopensearch.networkaddress.cache.ttl=60, -Dopensearch.networkaddress.cache.negative.ttl=10, -XX:+AlwaysPreTouch, -Xss1m, -Djava.awt.headless=true, -Dfile.encoding=UTF-8, -Djna.nosys=true, -XX:-OmitStackTraceInFastThrow, -XX:+ShowCodeDetailsInExceptionMessages, -Dio.netty.noUnsafe=true, -Dio.netty.noKeySetOptimization=true, -Dio.netty.recycler.maxCapacityPerThread=0, -Dio.netty.allocator.numDirectArenas=0, -Dlog4j.shutdownHookEnabled=false, -Dlog4j2.disable.jmx=true, -Djava.security.manager=allow, -Djava.locale.providers=SPI,COMPAT, -Xms1g, -Xmx1g, -XX:+UseG1GC, -XX:G1ReservePercent=25, -XX:InitiatingHeapOccupancyPercent=30, -Djava.io.tmpdir=/tmp/opensearch-7317897997021414753, -XX:+HeapDumpOnOutOfMemoryError, -XX:HeapDumpPath=data, -XX:ErrorFile=logs/hs_err_pid%p.log, -Xlog:gc*,gc+age=trace,safepoint:file=logs/gc.log:utctime,pid,tags:filecount=32,filesize=64m, -Djava.security.manager=allow, --add-modules=jdk.incubator.vector, -Djava.util.concurrent.ForkJoinPool.common.threadFactory=org.opensearch.secure_sm.SecuredForkJoinWorkerThreadFactory, -Dclk.tck=100, -Djdk.attach.allowAttachSelf=true, -Djava.security.policy=/usr/share/opensearch/config/opensearch-performance-analyzer/opensearch_security.policy, --add-opens=jdk.attach/sun.tools.attach=ALL-UNNAMED, -Dopensearch.cgroups.hierarchy.override=/, -XX:MaxDirectMemorySize=536870912, -Dopensearch.path.home=/usr/share/opensearch, -Dopensearch.path.conf=/usr/share/opensearch/config, -Dopensearch.distribution.type=tar, -Dopensearch.bundled_jdk=true]
+
+-Djava.security.manager=allow
+-Djava.security.policy=/usr/share/opensearch/config/opensearch-performance-analyzer/opensearch_security.policy
+
+# 实践证明opensearch插件的依赖路径是插件根目录，而不是libs目录。
+无论对于2.17.0，还是对于2.19.4。
+
+# plugin-security.policy中一般会给予最大权限
+以下来自 asset-management插件，供参考
+grant {
+  permission java.net.SocketPermission "*:*", "connect,resolve";
+  permission java.lang.RuntimePermission "getClassLoader";
+  permission java.lang.RuntimePermission "createClassLoader";
+  permission java.lang.RuntimePermission "setContextClassLoader";
+  permission java.lang.RuntimePermission "closeClassLoader";
+  permission java.lang.RuntimePermission "accessDeclaredMembers";
+  permission java.lang.reflect.ReflectPermission "suppressAccessChecks";
+  permission java.lang.RuntimePermission "defineClass";
+  permission java.io.FilePermission "<<ALL FILES>>", "read,write,delete,execute";
+  permission java.lang.RuntimePermission "accessClassInPackage.com.sun.jndi.ldap"; 
+};
+

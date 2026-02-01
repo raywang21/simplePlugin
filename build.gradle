@@ -14,6 +14,7 @@ repositories {
 dependencies {
     compileOnly "org.opensearch:opensearch:2.19.4"
     compileOnly "org.opensearch:opensearch-core:2.19.4"
+    implementation 'org.clojure:clojure:1.11.1'
 }
 
 java {
@@ -38,6 +39,9 @@ task pluginZip(type: Zip) {
     from jar
     from ('plugin-descriptor.properties')
     from ('src/main/resources/plugin-security.policy') {
+        into ''
+    }
+    from(configurations.runtimeClasspath) {
         into ''
     }
 }
