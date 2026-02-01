@@ -83,3 +83,7 @@ Desktop.ini
 
 # Lombok (如果使用)
 lombok.config
+
+# clojure临时文件
+.clj-kondo
+.lsp

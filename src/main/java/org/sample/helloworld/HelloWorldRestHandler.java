@@ -48,7 +48,12 @@ public class HelloWorldRestHandler extends BaseRestHandler {
         System.out.println("--------------------------------------------------------");
         // --- 调试代码结束 ---
 
+        // 安全的写法：临时设置 + 强制还原
+        ClassLoader originalTccl = Thread.currentThread().getContextClassLoader();
+        ClassLoader pluginClassLoader = this.getClass().getClassLoader(); // 插件类加载器
+
         try {
+            Thread.currentThread().setContextClassLoader(pluginClassLoader);
             // --- 开发模式核心 ---
             // 每次请求都从磁盘绝对路径强制加载
             RT.var("clojure.core", "load-file").invoke("/usr/share/opensearch/plugins/helloworld/helloworldhandler.clj");
@@ -70,6 +75,10 @@ public class HelloWorldRestHandler extends BaseRestHandler {
                     // ignore
                 }
             };
+        }
+        finally {
+            // 无论是否异常，都必须还原原始 TCCL
+            Thread.currentThread().setContextClassLoader(originalTccl);
         }
     }
 }
