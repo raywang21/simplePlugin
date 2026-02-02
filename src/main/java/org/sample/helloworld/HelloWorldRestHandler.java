@@ -8,9 +8,12 @@ import org.opensearch.core.rest.RestStatus;
 import org.opensearch.rest.RestRequest;
 import org.opensearch.rest.BytesRestResponse;
 
+import static org.opensearch.rest.RestRequest.Method.GET;
+
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.List;
 
 public class HelloWorldRestHandler extends BaseRestHandler {
 
@@ -19,6 +22,11 @@ public class HelloWorldRestHandler extends BaseRestHandler {
     @Override
     public String getName() {
         return "clojure_integration_action";
+    }
+
+    @Override
+    public List<Route> routes() {
+        return List.of(new Route(GET, "/_plugins/helloworld"));
     }
 
     @Override
@@ -36,7 +44,7 @@ public class HelloWorldRestHandler extends BaseRestHandler {
             request.params().forEach((k, v) -> params.put(k, v));
 
             // 3. 创建 Wrapper
-            SearchWrapper searchWrapper = new SearchWrapper(client);
+            GenericSearchWrapper searchWrapper = new GenericSearchWrapper(client);
 
             // 4. 加载脚本
             RT.var("clojure.core", "load-file").invoke(SCRIPT_PATH);
@@ -50,7 +58,7 @@ public class HelloWorldRestHandler extends BaseRestHandler {
                     @Override
                     public void onSuccess(String json) {
                         try {
-                            channel.sendResponse(new BytesRestResponse(RestStatus.OK, json));
+                            channel.sendResponse(new BytesRestResponse(RestStatus.OK, "application/json", json));
                         } catch (Exception e) {
                             e.printStackTrace();
                         }
@@ -59,7 +67,7 @@ public class HelloWorldRestHandler extends BaseRestHandler {
                     @Override
                     public void onError(Exception e) {
                         try {
-                            channel.sendResponse(new BytesRestResponse(RestStatus.INTERNAL_SERVER_ERROR, e.getMessage()));
+                            channel.sendResponse(new BytesRestResponse(RestStatus.INTERNAL_SERVER_ERROR, "application/json", "{\"error\": \"" + e.getMessage() + "\"}"));
                         } catch (Exception ioException) {
                             ioException.printStackTrace();
                         }

@@ -198,6 +198,8 @@ Clojure 层：负责业务逻辑处理，专注于动态脚本的灵活性；
 落地关键：自定义 Java 类封装所有 OpenSearch 核心操作，Clojure 仅调用该类的方法，参数通过 Java 层传递。
 
 ## 找不到ActionListener类的错
+下载 opensearch-2.19.4.jar：
+地址：https://repo1.maven.org/maven2/org/opensearch/opensearch/2.19.4/opensearch-2.19.4.jar
 最终通过下载opensearch的jar包，解压后打开class文件，看到正确类名是
 import org.opensearch.core.action.ActionListener;
 ./gradlew clean

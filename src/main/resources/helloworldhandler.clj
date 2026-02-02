@@ -1,23 +1,26 @@
-;; 文件路径: /usr/share/opensearch/plugins/helloworld/helloworldhandler.clj
-
 (ns helloworldhandler
-  (:import [com.yourpackage.helloworld SearchWrapper ResultCallback]))
+  ;; 引入你的 Java 封装类
+  (:import [org.sample.helloworld GenericSearchWrapper ResultCallback]))
 
-(defn process-request [^SearchWrapper wrapper params ^ResultCallback callback]
+;; 定义处理函数
+(defn process-request [^GenericSearchWrapper wrapper params ^ResultCallback callback]
 
-  (let [index-name (get params "index" "movies")
-        user-name (get params "user" "unknown")]
+  (let
+   ;; 1. 指定索引名称
+   ;; Java 接口接收 List<String>，Clojure 的 vector ["movies"] 会自动转换
+   [indices ["movies"]
 
-    ;; 【关键改进】调用异步方法
-    ;; 这里会立即返回，不会阻塞线程
-    (.searchAsync wrapper index-name "user" user-name callback)))
+    ;; 2. 定义查询 DSL
+    ;; 注意：因为我们在 Java 里使用了 QueryBuilders.wrapperQuery(queryJson)
+    ;; 所以这里的 JSON 只需要是 query 对象本身，不需要外层的 "query": { ... }
+    query-json "{ \"match_all\": {} }"
+    ;; 3. 分页参数 (从请求参数中获取，或设置默认值)
+    size (Integer/parseInt (get params "size" "10"))
+    from (Integer/parseInt (get params "from" "0"))]
 
-;; 注意：我们甚至不需要在 Clojure 里做数据处理了
-;; 如果需要处理数据，可以这样做：
-;; (.searchAsync wrapper index-name "user" user-name 
-;;              (reify ResultCallback
-;;                (onSuccess [this json] 
-;;                   ;; 在这里用 Clojure 处理 json 字符串
-;;                   ;; 然后调用真正的 callback
-;;                   (callback.onSuccess (process-json json)))
-;;                (onError [this e] (callback.onError e))))
+    ;; 4. 调用异步搜索方法
+    ;; 所有参数准备好后，调用 Java wrapper
+    (println "Indices:" indices)
+    (println "Query JSON:" query-json)
+    (println "Size:" size "From:" from)
+    (.searchAsync wrapper indices query-json size from callback)))
