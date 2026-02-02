@@ -1,0 +1,6 @@
+This product includes software developed by
+the OpenSearch Project (https://opensearch.org/).
+
+Copyright [2026] [Your Name/Organization]
+
+This plugin is built on OpenSearch and is licensed under the Apache License, Version 2.0.

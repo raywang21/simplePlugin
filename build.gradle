@@ -1,51 +1,83 @@
+// 1. 引入 OpenSearch 官方构建工具（核心）
+buildscript {
+    ext {
+        opensearch_version = "2.19.4"
+    }
+    repositories {
+        mavenCentral()
+        maven { url "https://aws.oss.sonatype.org/content/repositories/snapshots" }
+        maven { url "https://plugins.gradle.org/m2/" } // 必须：获取 OpenSearch 构建插件
+    }
+    dependencies {
+        // 引入 OpenSearch 官方插件构建工具
+        classpath "org.opensearch.gradle:build-tools:${opensearch_version}"
+    }
+}
+
+// 2. 应用核心插件
 plugins {
     id 'java'
     id 'distribution'
 }
+apply plugin: 'opensearch.opensearchplugin' // 关键：OpenSearch 插件核心插件
 
 group = 'org.sample'
-version = '1.0'
+version = opensearch_version // 插件版本建议与 OpenSearch 版本一致
 
+// 3. 仓库配置
 repositories {
     mavenCentral()
     maven { url "https://aws.oss.sonatype.org/content/repositories/snapshots" }
+    maven { url "https://maven.aliyun.com/repository/public" } // 可选：加速国内下载
 }
 
+// 4. 依赖配置（规范）
 dependencies {
-    compileOnly "org.opensearch:opensearch:2.19.4"
-    compileOnly "org.opensearch:opensearch-core:2.19.4"
+    // OpenSearch 核心依赖（compileOnly：仅编译，不打包，避免冲突）
+    compileOnly "org.opensearch:opensearch:${opensearch_version}"
+    compileOnly "org.opensearch:opensearch-core:${opensearch_version}"
+    
+    // Clojure 依赖（implementation：打包到插件，放在根目录/ libs 目录）
     implementation 'org.clojure:clojure:1.12.2'
 }
 
+// 5. JDK 版本（兼容 OpenSearch 2.19.4）
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+        languageVersion = JavaLanguageVersion.of(21) 
+        // 推荐：JDK 17（2.19.4 官方支持）
+        // 备选：JavaLanguageVersion.of(11)（最稳妥）
     }
 }
 
-jar {
-    manifest {
-        attributes(
-            'Plugin-Descriptor': 'plugin-descriptor.properties'
-        )
-    }
+// 6. OpenSearch 插件核心配置（自动生成 plugin-descriptor.properties）
+opensearchplugin {
+    name 'simple-plugin'
+    description 'Simple HelloWorld Plugin with Clojure'
+    classname 'org.sample.helloworld.HelloWorldPlugin'
+    version opensearch_version
+    licenseFile rootProject.file('LICENSE.txt') // 声明许可证文件
+    noticeFile rootProject.file('NOTICE.txt')   // 声明版权声明文件
 }
 
+// 7. 编译配置
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+    options.release = 21 // 确保字节码版本与 JDK 17 匹配
 }
 
-task pluginZip(type: Zip) {
-    from jar
-    from ('plugin-descriptor.properties')
-    from ('src/main/resources/plugin-security.policy') {
-        into ''
-    }
-    from(configurations.runtimeClasspath) {
-        into ''
-    }
+// 8. 自定义打包：添加权限文件（覆盖默认 bundlePlugin 任务）
+bundlePlugin {
+    // from('plugin-descriptor.properties') { into '' } // 若手动写了描述文件，优先使用
+    from('src/main/resources/plugin-security.policy') { into '' } // 权限文件
 }
 
-artifacts {
-    archives pluginZip
-}
+// 9. 禁用不必要的检查（新手友好）
+testingConventions.enabled = false
+loggerUsageCheck.enabled = false
+validateNebulaPom.enabled = false
+licenseHeaders.enabled = false
+dependencyLicenses.enabled = false
+thirdPartyAudit.enabled = false
+forbiddenApisTest.enabled = false
+tasks.javadoc.enabled = false

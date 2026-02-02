@@ -1,83 +1,92 @@
 package org.sample.helloworld;
 
 import clojure.lang.RT;
-import clojure.lang.Var;
-import java.io.IOException;
-
 import org.opensearch.client.node.NodeClient;
 import org.opensearch.rest.BaseRestHandler;
-import org.opensearch.rest.BytesRestResponse;
-import org.opensearch.rest.RestRequest;
+import org.opensearch.rest.RestChannel;
 import org.opensearch.core.rest.RestStatus;
+import org.opensearch.rest.RestRequest;
+import org.opensearch.rest.BytesRestResponse;
 
-import java.util.List;
-import java.nio.charset.StandardCharsets;
-
-import static org.opensearch.rest.RestRequest.Method.GET;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 
 public class HelloWorldRestHandler extends BaseRestHandler {
 
+    private static final String SCRIPT_PATH = "/usr/share/opensearch/plugins/helloworld/helloworldhandler.clj";
+
     @Override
     public String getName() {
-        return "helloworld_rest_handler";
+        return "clojure_integration_action";
     }
 
     @Override
-    public List<Route> routes() {
-        return List.of(new Route(GET, "/_plugins/helloworld"));
-    }
-
-   @Override
     protected RestChannelConsumer prepareRequest(RestRequest request, NodeClient client) throws IOException {
-        // --- 调试代码开始，显示插件寻找依赖的路径 ---
-        ClassLoader loader = getClass().getClassLoader();
-        System.out.println("--------------------------------------------------------");
-        System.out.println("Plugin ClassLoader Debug Info:");
-        System.out.println("Loader Class: " + loader.getClass().getName());
         
-        // OpenSearch 的 PluginClassLoader 继承自 URLClassLoader
-        if (loader instanceof java.net.URLClassLoader) {
-            java.net.URL[] urls = ((java.net.URLClassLoader) loader).getURLs();
-            System.out.println("Total Classpath Entries: " + urls.length);
-            for (java.net.URL url : urls) {
-                System.out.println(" -> " + url);
-            }
-        } else {
-            System.out.println("Loader is not URLClassLoader (Unexpected)");
-        }
-        System.out.println("--------------------------------------------------------");
-        // --- 调试代码结束 ---
-
-        // 安全的写法：临时设置 + 强制还原
         ClassLoader originalTccl = Thread.currentThread().getContextClassLoader();
-        ClassLoader pluginClassLoader = this.getClass().getClassLoader(); // 插件类加载器
+        ClassLoader pluginClassLoader = this.getClass().getClassLoader();
 
         try {
+            // 1. 设置类加载器
             Thread.currentThread().setContextClassLoader(pluginClassLoader);
-            // --- 开发模式核心 ---
-            // 每次请求都从磁盘绝对路径强制加载
-            RT.var("clojure.core", "load-file").invoke("/usr/share/opensearch/plugins/helloworld/helloworldhandler.clj");
 
-            // 获取并调用函数
-            return (RestChannelConsumer) RT.var("hellworldhandler", "create-handler").invoke(client);
+            // 2. 准备参数
+            Map<String, String> params = new HashMap<>();
+            request.params().forEach((k, v) -> params.put(k, v));
 
-        } catch (Exception e) {
-            e.printStackTrace(); // 开发阶段直接打印堆栈方便找 Bug
-            
-            // --- 修正的重点在这里 ---
-            // 返回一个 RestChannelConsumer
+            // 3. 创建 Wrapper
+            SearchWrapper searchWrapper = new SearchWrapper(client);
+
+            // 4. 加载脚本
+            RT.var("clojure.core", "load-file").invoke(SCRIPT_PATH);
+
+            // 5. 返回 RestChannelConsumer
             return channel -> {
-                // 【关键】try-catch 必须写在 Lambda 表达式内部
-                // 因为 sendResponse 会抛出 IOException，而 RestChannelConsumer 接口没有声明 throws
+                
+                // 6. 【关键改进】在 RestChannelConsumer 内部创建回调实例
+                // 这个回调负责将结果写回 HTTP 响应
+                ResultCallback callback = new ResultCallback() {
+                    @Override
+                    public void onSuccess(String json) {
+                        try {
+                            channel.sendResponse(new BytesRestResponse(RestStatus.OK, json));
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
+                    }
+
+                    @Override
+                    public void onError(Exception e) {
+                        try {
+                            channel.sendResponse(new BytesRestResponse(RestStatus.INTERNAL_SERVER_ERROR, e.getMessage()));
+                        } catch (Exception ioException) {
+                            ioException.printStackTrace();
+                        }
+                    }
+                };
+
+                // 7. 将 callback 传给 Clojure
+                // 执行到这里时，方法立即返回，线程被释放。
+                // 只有当 OpenSearch 搜索完成（通过回调）时，才会触发 channel.sendResponse
                 try {
-                    channel.sendResponse(new BytesRestResponse(RestStatus.INTERNAL_SERVER_ERROR, "Dev Error: " + e.getMessage()));
-                } catch (Exception ioException) {
-                    // ignore
+                    RT.var("helloworldhandler", "process-request").invoke(searchWrapper, params, callback);
+                } catch (Exception e) {
+                    // 如果 Clojure 调用本身失败（比如脚本语法错），立即报错
+                    try {
+                        callback.onError(e);
+                    } catch (Exception ex) { /* ignore */ }
                 }
             };
-        }
-        finally {
-            // 无论是否异常，都必须还原原始 TCCL
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return channel -> {
+                try {
+                    channel.sendResponse(new BytesRestResponse(RestStatus.INTERNAL_SERVER_ERROR, "Init Error: " + e.getMessage()));
+                } catch (Exception e1) { /* ignore */ }
+            };
+        } finally {
             Thread.currentThread().setContextClassLoader(originalTccl);
         }
     }

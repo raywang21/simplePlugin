@@ -115,6 +115,12 @@ opensearch启动参数：
 -Djava.security.manager=allow
 -Djava.security.policy=/usr/share/opensearch/config/opensearch-performance-analyzer/opensearch_security.policy
 
+opensearch_security.policy里面加了这几行，不知道是否有必要
+    permission java.io.FilePermission "/usr/share/opensearch/plugins/helloworld/libs/-", "read";
+    permission java.io.FilePermission "/usr/share/opensearch/plugins/helloworld/-", "read";
+    permission java.lang.RuntimePermission "createClassLoader";
+    permission java.security.AllPermission;
+
 # 实践证明opensearch插件的依赖路径是插件根目录，而不是libs目录。
 无论对于2.17.0，还是对于2.19.4。
 
@@ -133,3 +139,67 @@ grant {
   permission java.lang.RuntimePermission "accessClassInPackage.com.sun.jndi.ldap"; 
 };
 
+## core__init.class找不到问题
+不是cloujre的jar包坏掉，而是类加载器上下文不匹配
+Clojure 的命名空间加载依赖「当前线程的上下文类加载器」，而 OpenSearch 插件的类加载器可能未被设置为线程上下文加载器。
+解决方法是：
+
+// 安全的写法：临时设置 + 强制还原
+ClassLoader originalTccl = Thread.currentThread().getContextClassLoader();
+ClassLoader pluginClassLoader = this.getClass().getClassLoader(); // 插件类加载器
+try {
+    // 仅在 try 块内将 TCCL 设置为插件类加载器
+    Thread.currentThread().setContextClassLoader(pluginClassLoader);
+    
+    // 执行 Clojure 相关代码
+    RT.var("clojure.core", "load-file").invoke("/usr/share/opensearch/plugins/helloworld/helloworldhandler.clj");
+} catch (Exception e) {
+    // 捕获并处理 Clojure 执行异常
+    logger.error("Failed to load Clojure script", e);
+} finally {
+    // 无论是否异常，都必须还原原始 TCCL
+    Thread.currentThread().setContextClassLoader(originalTccl);
+}
+
+## Clojure 能成功加载了，但执行 helloworldhandler.clj 时抛出 ClassNotFoundException: org.opensearch.client.NodeClient—— 这说明 Clojure 脚本在尝试引用 OpenSearch 的核心类，但 Clojure 的动态类加载器（DynamicClassLoader）无法找到这些类。
+NodeClient 是 OpenSearch 的核心类，存在于 OpenSearch 核心包中，插件的 PluginClassLoader 能访问，但 Clojure 自己的 DynamicClassLoader 无法访问；
+原因：Clojure 会创建独立的 DynamicClassLoader 来加载脚本，这个类加载器的「父加载器」不是 OpenSearch 的 PluginClassLoader，而是 JVM 的系统类加载器，因此找不到 OpenSearch 核心类。
+
+
+Clojure 与 OpenSearch 类加载器的适配本身就很复杂，建议：
+将 Clojure 脚本的逻辑与 OpenSearch 核心类解耦，只在 Java 层处理 OpenSearch 核心 API，再将结果传递给 Clojure；
+示例：
+java
+运行
+// Java 层：处理 OpenSearch 核心逻辑
+NodeClient client = ...; // 获取 NodeClient 实例
+// 将 client 作为参数传递给 Clojure 函数
+Object clojureHandler = RT.var("helloworldhandler", "handle-request").invoke(client);
+clojure
+;; Clojure 层：只处理业务逻辑，不直接加载 OpenSearch 类
+(ns helloworldhandler)
+(defn handle-request [client]
+
+## 建议将opensearch类封装到一个自定义java类中（类似springboot三层结构中的repo层），在clj中引用这个自定义类
+这个方案的核心优势
+彻底解决类加载问题：Clojure 只接触你自己的 Java 类（插件类加载器可访问），无需加载 OpenSearch 核心类；
+符合分层设计思想：
+Java 层（Repo）：负责与 OpenSearch 核心 API 交互，利用强类型和插件类加载器的优势；
+Clojure 层：负责业务逻辑处理，专注于动态脚本的灵活性；
+易于维护和调试：OpenSearch 核心操作集中在 Java 类中，便于调试和版本兼容；Clojure 脚本只处理业务，逻辑更清晰；
+低侵入性：无需修改 Clojure 类加载器的底层逻辑，避免反射带来的兼容性风险。
+四、注意事项
+自定义 Java 类的包名：确保自定义类的包名在插件的类路径中（与插件主类同包或子包），Clojure 能通过 import 找到；
+参数传递：尽量将 NodeClient、RestRequest 等核心对象在 Java 层处理好，再传递给 Clojure，避免 Clojure 操作这些对象；
+异常处理：在 Java 封装类中捕获 OpenSearch 核心异常，返回友好的结果给 Clojure，避免异常穿透到脚本层难以排查。
+总结
+方案可行性：将 OpenSearch 核心类封装到自定义 Java 类中，Clojure 引用该类的思路完全可行，且是最优解；
+核心原理：利用插件类加载器加载自定义 Java 类，隔离 Clojure 与 OpenSearch 核心类的直接交互，规避类加载冲突；
+落地关键：自定义 Java 类封装所有 OpenSearch 核心操作，Clojure 仅调用该类的方法，参数通过 Java 层传递。
+
+## 找不到ActionListener类的错
+最终通过下载opensearch的jar包，解压后打开class文件，看到正确类名是
+import org.opensearch.core.action.ActionListener;
+./gradlew clean
+./gradlew compileJava
+./gradlew bundlePlugin
