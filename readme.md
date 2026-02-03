@@ -115,11 +115,15 @@ opensearch启动参数：
 -Djava.security.manager=allow
 -Djava.security.policy=/usr/share/opensearch/config/opensearch-performance-analyzer/opensearch_security.policy
 
-opensearch_security.policy里面加了这几行，不知道是否有必要
+### opensearch_security.policy里面加了这几行，不知道是否有必要
     permission java.io.FilePermission "/usr/share/opensearch/plugins/helloworld/libs/-", "read";
     permission java.io.FilePermission "/usr/share/opensearch/plugins/helloworld/-", "read";
     permission java.lang.RuntimePermission "createClassLoader";
     permission java.security.AllPermission;
+事实证明：
+1、加在opensearch_security.policy中有用，加在plugin-security.policy中没用
+2、加这一句permission java.security.AllPermission就够，其余的大多可以不需要
+
 
 # 实践证明opensearch插件的依赖路径是插件根目录，而不是libs目录。
 无论对于2.17.0，还是对于2.19.4。
