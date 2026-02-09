@@ -19,6 +19,61 @@ docker stop opensearch2.19.4
 docker start opensearch2.19.4
 docker logs opensearch2.19.4
 
+## 运行带repl服务的opensearch
+docker stop opensearch2.19.4
+docker rm opensearch2.19.4
+
+docker run -d \
+  --name opensearch2.19.4 \
+  -p 9200:9200 \
+  -p 9600:9600 \
+  -p 7888:7888 \
+  -e "discovery.type=single-node" \
+  -e "OPENSEARCH_INITIAL_ADMIN_PASSWORD=Caihong_100" \
+  -v opensearch-data:/usr/share/opensearch/data \
+  opensearchproject/opensearch:2.19.4
+
+docker ps
+
+docker run -d --name opensearch2.19.4 -p 9200:9200 -p 9600:9600 -p 7888:7888 -e "discovery.type=single-node"  -e "OPENSEARCH_INITIAL_ADMIN_PASSWORD=Caihong_100"  opensearchproject/opensearch:2.19.4
+
+当你使用 opensearch-data 这种命名卷 时，Docker 会自动将其存放在 Docker 管理的特定目录下。
+
+默认情况下，它位于：
+/var/lib/docker/volumes/opensearch-data/_data
+
+你不需要在你的当前工作目录或用户目录下手动创建任何文件夹，Docker 会在 /var/lib/docker 下自动管理这个卷。
+
+docker volume ls
+docker volume inspect opensearch-data
+
+除了挂载数据卷，还需要挂载配置目录，否则会因为opensearch_security.policy中没有添加
+permission java.security.AllPermission，而导致repl启动时缺乏权限，进而导致opensearch无法启动。
+麻烦的是，此时永远无法进入容器进行改动了。
+最终测试，加入这两行后repl成功启动。
+permission java.lang.RuntimePermission "setContextClassLoader";
+permission java.security.AllPermission;
+
+mkdir -p ~/opensearch-config
+
+docker run -d \
+  --name opensearch2.19.4 \
+  -p 9200:9200 \
+  -p 9600:9600 \
+  -p 7888:7888 \
+  -e "discovery.type=single-node" \
+  -e "OPENSEARCH_INITIAL_ADMIN_PASSWORD=Caihong_100" \
+  -v opensearch-data:/usr/share/opensearch/data \
+  -v /home/shiny/opensearch-config:/usr/share/opensearch/config \
+  opensearchproject/opensearch:2.19.4
+但是先要确保opensearch-config目录下有相关的配置文件
+
+从docker中复制config目录(注意docker cp命令默认就是递归复制的)
+docker cp opensearch2.19.4:/usr/share/opensearch/config/. /home/shiny/opensearch-config/
+
+从 Docker 容器复制出来的文件，所有者通常是 root。你需要把所有者改成你的用户 shiny，否则你无法编辑这些文件，甚至可能导致 OpenSearch 容器因为没有权限读写配置而启动失败。
+sudo chown -R shiny:shiny /home/shiny/opensearch-config （可能会因为root密码不对而报错，只要验证用户是shiny:shiny就行）
+
 
 ## 卸载插件：
 bin/opensearch-plugin remove helloworld
@@ -123,7 +178,7 @@ opensearch启动参数：
 事实证明：
 1、加在opensearch_security.policy中有用，加在plugin-security.policy中没用
 2、加这一句permission java.security.AllPermission就够，其余的大多可以不需要
-
+java.lang.RuntimePermission "setContextClassLoader"
 
 # 实践证明opensearch插件的依赖路径是插件根目录，而不是libs目录。
 无论对于2.17.0，还是对于2.19.4。

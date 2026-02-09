@@ -8,6 +8,11 @@ version = '1.0'
 
 repositories {
     mavenCentral()
+    // 从 Clojars 获取 nrepl 和 cider-nrepl
+    maven {
+        name = "Clojars"
+        url = "https://repo.clojars.org/"
+    }
     maven { url "https://aws.oss.sonatype.org/content/repositories/snapshots" }
 }
 
@@ -15,6 +20,14 @@ dependencies {
     compileOnly "org.opensearch:opensearch:2.19.4"
     compileOnly "org.opensearch:opensearch-core:2.19.4"
     implementation 'org.clojure:clojure:1.12.2'
+    // 强制排除 nrepl 自带的 clojure 依赖，使用你指定的 1.12.2
+    implementation ('nrepl:nrepl:0.9.0') {
+        exclude group: 'org.clojure', module: 'clojure'
+    }
+
+    implementation ('cider:cider-nrepl:0.30.0') {
+        exclude group: 'org.clojure', module: 'clojure'
+    }
 }
 
 java {

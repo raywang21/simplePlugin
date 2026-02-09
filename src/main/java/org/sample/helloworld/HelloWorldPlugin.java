@@ -1,5 +1,10 @@
 package org.sample.helloworld;
 
+import clojure.lang.RT;
+import clojure.java.api.Clojure;
+import clojure.lang.IFn;
+import clojure.lang.IPersistentMap;
+
 import org.opensearch.cluster.metadata.IndexNameExpressionResolver;
 import org.opensearch.cluster.node.DiscoveryNodes;
 import org.opensearch.common.settings.ClusterSettings;
@@ -16,6 +21,44 @@ import java.util.function.Supplier;
 
 public class HelloWorldPlugin extends Plugin implements ActionPlugin {
     
+    static {
+        startNRepl();
+    }
+
+    private static void startNRepl() {
+        // --- 关键修复 1：TCCL 设置 ---
+        ClassLoader originalTccl = Thread.currentThread().getContextClassLoader();
+        ClassLoader pluginClassLoader = HelloWorldPlugin.class.getClassLoader();
+
+        try {
+            Thread.currentThread().setContextClassLoader(pluginClassLoader);
+
+            System.out.println("--- Starting Clojure nREPL Server ---");
+            //Clojre.var 定义函数，对定义好的函数调用invoke，并传递相应参数进入，是执行它
+            IFn require = Clojure.var("clojure.core", "require");
+            require.invoke(Clojure.read("nrepl.server"));
+            require.invoke(Clojure.read("cider.nrepl"));   
+            
+            IFn start = Clojure.var("nrepl.server", "start-server");
+            IFn ciderHandler = Clojure.var("cider.nrepl", "cider-nrepl-handler");
+            int port = 7888;
+            //start.invoke(Clojure.read(":port"), Clojure.read(Integer.toString(port)), Clojure.read(":handler"), ciderHandler );
+            start.invoke(
+                Clojure.read(":port"), Clojure.read(Integer.toString(port)),   
+                Clojure.read(":bind"), "0.0.0.0",  // <-- 增加这一行，允许从外部（Docker）连接
+                Clojure.read(":handler"), ciderHandler 
+            );
+            System.out.println("nrepl server started on port " + port);
+
+        } catch (Exception e) {
+            System.err.println("Error starting nREPL: " + e.getMessage());
+            e.printStackTrace();
+        } finally {
+            // 还原 TCCL
+            Thread.currentThread().setContextClassLoader(originalTccl);
+        }
+    }
+
     @Override
     public List<RestHandler> getRestHandlers(Settings settings,
                                            RestController restController,
