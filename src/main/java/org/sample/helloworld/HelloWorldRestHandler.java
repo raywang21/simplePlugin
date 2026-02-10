@@ -36,6 +36,11 @@ public class HelloWorldRestHandler extends BaseRestHandler {
         ClassLoader pluginClassLoader = this.getClass().getClassLoader();
 
         try {
+
+            // 【关键】每次请求进来时，更新静态 client
+            // 虽然 OpenSearch 通常只有一个 NodeClient，但这样写最保险
+            HelloWorldPlugin.setClient(client);
+
             // 1. 设置类加载器
             Thread.currentThread().setContextClassLoader(pluginClassLoader);
 

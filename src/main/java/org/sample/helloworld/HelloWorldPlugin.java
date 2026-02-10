@@ -5,6 +5,8 @@ import clojure.java.api.Clojure;
 import clojure.lang.IFn;
 import clojure.lang.IPersistentMap;
 
+import org.opensearch.client.node.NodeClient;
+
 import org.opensearch.cluster.metadata.IndexNameExpressionResolver;
 import org.opensearch.cluster.node.DiscoveryNodes;
 import org.opensearch.common.settings.ClusterSettings;
@@ -57,6 +59,20 @@ public class HelloWorldPlugin extends Plugin implements ActionPlugin {
             // 还原 TCCL
             Thread.currentThread().setContextClassLoader(originalTccl);
         }
+    }
+
+    // 【关键】定义静态变量
+    // 使用 volatile 保证多线程可见性（防止 nREPL 线程读到 null）
+    public static volatile NodeClient client = null;
+
+    // 提供静态的 Getter，方便 Clojure 调用
+    public static NodeClient getClient() {
+        return client;
+    }
+
+    // 提供静态的 Setter
+    public static void setClient(NodeClient nodeClient) {
+        HelloWorldPlugin.client = nodeClient;
     }
 
     @Override

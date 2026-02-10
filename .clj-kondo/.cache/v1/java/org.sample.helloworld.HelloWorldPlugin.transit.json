@@ -1,1 +1,1 @@
-["^ ","~:members",["^ ","getRestHandlers",["~#set",[["^ ","~:flags",["^2",["~:method","~:public"]]]]]]]
+["^ ","~:members",["^ ","client",["~#set",[["^ ","~:flags",["^2",["~:public","~:static","~:field","~:volatile"]]]]],"getClient",["^2",[["^ ","^3",["^2",["~:method","^4","^5"]]]]],"setClient",["^2",[["^ ","^3",["^2",["^9","^4","^5"]]]]],"getRestHandlers",["^2",[["^ ","^3",["^2",["^9","^4"]]]]]]]

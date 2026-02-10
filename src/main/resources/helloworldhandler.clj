@@ -29,7 +29,7 @@
   (let
    ;; 1. 指定索引名称
    ;; Java 接口接收 List<String>，Clojure 的 vector ["movies"] 会自动转换
-   [indices ["movies"]
+   [indices ["opensearch_dashboards_sample_data_logs"]
 
     ;; 2. 定义查询 DSL
     ;; 注意：因为我们在 Java 里使用了 QueryBuilders.wrapperQuery(queryJson)
