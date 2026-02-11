@@ -20,6 +20,44 @@ public class HelloWorldRestHandler extends BaseRestHandler {
 
     private static final String SCRIPT_PATH = "/usr/share/opensearch/plugins/helloworld/helloworldhandler.clj";
 
+    // 静态变量：保存加载后的 Var，全局共享
+    private static Var fn = null;
+
+    static {
+        // fn = loadClojureScriptInProd("helloworldhandler");
+    }
+
+    private static Var loadClojureScriptInProd(String scriptPath) {
+
+        ClassLoader originalTccl = Thread.currentThread().getContextClassLoader();
+        ClassLoader pluginClassLoader = HelloWorldRestHandler.class.getClassLoader();
+
+        try {
+            System.out.println("--- Initializing Clojure Script from Classpath ---");
+            
+            // 1. 设置环境
+            Thread.currentThread().setContextClassLoader(pluginClassLoader);
+
+            // 2. 使用 RT.load 加载 (从 Classpath/resources)
+            // 注意：这里不需要 .clj 后缀，也不需要路径分隔符
+            // 假设文件在 resources/helloworldhandler.clj
+            System.out.println("Loading Clojure script from: ");
+            System.out.println(System.getProperty("java.class.path"));
+            RT.load(scriptPath);
+            System.out.println("--- Clojure Script Loaded Successfully ---");
+            // 3. 获取 Var
+            return RT.var("helloworldhandler", "process-request");
+
+        } catch (Exception e) {
+            System.err.println("Failed to load Clojure script: " + scriptPath);
+            e.printStackTrace();
+            return null; // 加载失败返回 null，调用时需要检查
+        } finally {
+            // 4. 恢复环境
+            Thread.currentThread().setContextClassLoader(originalTccl);
+        }
+    }
+
     @Override
     public String getName() {
         return "clojure_integration_action";
@@ -37,10 +75,10 @@ public class HelloWorldRestHandler extends BaseRestHandler {
      * @return Clojure 的 Var 对象
      * @throws Exception 加载失败抛出异常
      */
-    private Var loadClojureScript(String scriptPath) throws Exception {
+    private static Var loadClojureScriptInDev(String scriptPath) throws Exception {
         // 1. 在函数内部获取当前的类加载器
         ClassLoader originalTccl = Thread.currentThread().getContextClassLoader();
-        ClassLoader pluginClassLoader = this.getClass().getClassLoader();
+        ClassLoader pluginClassLoader = HelloWorldRestHandler.class.getClassLoader();
 
         try {
             // 2. 设置环境：将 TCCL 切换为插件类加载器
@@ -71,9 +109,8 @@ public class HelloWorldRestHandler extends BaseRestHandler {
         GenericSearchWrapper searchWrapper = new GenericSearchWrapper(client);
 
         try {
-            // 2. 【核心改动】调用私有方法加载脚本，直接获得 Var 对象
-            // 内部自动处理了环境准备（TCCL切换）和恢复
-            Var fn = loadClojureScript(SCRIPT_PATH);
+            // 调用load-file方法加载脚本，直接获得 Var 对象，热更新
+            fn = loadClojureScriptInDev(SCRIPT_PATH);
 
             // 3. 返回 RestChannelConsumer，直接对 fn 进行 invoke
             return channel -> {
@@ -99,12 +136,18 @@ public class HelloWorldRestHandler extends BaseRestHandler {
                 };
 
                 // 【极简调用】直接 invoke，加载时的环境管理已经在上面的函数里完成了
-                try {
-                    fn.invoke(searchWrapper, params, callback);
-                } catch (Exception e) {
+                if (fn != null) {
                     try {
-                        callback.onError(e);
-                    } catch (Exception ex) { /* ignore */ }
+                        fn.invoke(searchWrapper, params, callback);
+                    } catch (Exception e) {
+                        try {
+                            callback.onError(e);
+                        } catch (Exception ex) { /* ignore */ }
+                    }
+                }
+                else {
+                    String errorMsg = "Clojure function Var is null. Check if the script loaded correctly.";
+                    System.out.println(errorMsg);
                 }
             };
 

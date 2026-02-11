@@ -273,4 +273,36 @@ import org.opensearch.core.action.ActionListener;
 是启动java时的当前目录，可以用
 System.out.println(System.getProperty("user.dir"));获取到
 经测试，该目录是 /usr/share/opensearch
+注意load-file是加载文件，需要clj后缀，如果用完整路径，类似
+String SCRIPT_PATH = "/usr/share/opensearch/plugins/helloworld/helloworldhandler.clj";
+fn = loadClojureScriptInDev(SCRIPT_PATH);
+如果用相对路径，类似 "plugins/helloworld/helloworldhandler.clj"
+
+
+## RT.load加载文件时的路径
+是启动java时的classpath，可以用 System.out.println(System.getProperty("java.class.path"));获取到
+注意RT.load是加载命令空间名字，不要clj后缀，类似
+fn = loadClojureScriptInProd("helloworldhandler")
+
+## 切换load-file和RT.load
+已经把这两种加载方式都做成了HelloWorldRestHandler中类中的static函数
+
+如果是dev模式，需要修改clj文件后热更新，采用loadClojureScriptInDev函数，
+在prepareRequest函数每次调用时都执行，把加载结果赋值给静态变量Fn。
+
+如果是Prod模式，是在HelloWorldRestHandler中类初始化时执行一次命令空间加载，
+后续哪怕再次执行，clojure一看到命令空间已注册，就会直接返回，不会再次加载。
+具体是在static代码中执行loadClojureScriptInProd("helloworldhandler");
+把加载结果赋值给静态变量Fn。后续在prepareRequest中调用时不必再加载，性能很好，
+但是没有热更新能力，如果clj有变化，只能重启opensearch。
+
+无论哪种方式，都让Fn指向了RT.var("helloworldhandler", "process-request")，即指向helloworldhandler命名空间中process-request函数，后续在prepareRequest函数中直接使用
+fn.invoke(searchWrapper, params, callback);传递参数给该clojure函数即可。
+
+## repl调试
+在HelloWorldPlugin类中通过静态函数startNRepl()启动。
+在插件初始化后启动，维持到openseach退出为止。
+可以通过calva连接，然后导入各种类，通过静态变量nodeclient
+执行opensearch查询，参考repltest.clj
+nodeclient在HelloWorldPlugin类中定义，在第一次执行prepareRequest获得赋值。
 
