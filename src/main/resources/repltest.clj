@@ -1,4 +1,11 @@
+(comment
+  ;; 设置编译路径，生成的 .class 文件会放在 plugins/helloworld 目录下
+  (set! *compile-path* "plugins/helloworld")
+  ;; (set! *source-path* "src/main/resources")
+  ;; 编译 Clojure 脚本，生成 .class 文件，以便RT.load能加载
+  (compile 'helloworldhandler)  
 
+)
 ;; 导入类
 (import 'org.sample.helloworld.HelloWorldPlugin)
 
@@ -76,3 +83,4 @@
 
 
   )
+

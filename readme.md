@@ -299,10 +299,32 @@ fn = loadClojureScriptInProd("helloworldhandler")
 无论哪种方式，都让Fn指向了RT.var("helloworldhandler", "process-request")，即指向helloworldhandler命名空间中process-request函数，后续在prepareRequest函数中直接使用
 fn.invoke(searchWrapper, params, callback);传递参数给该clojure函数即可。
 
+## RT.load与RT.loadResourceScript
+RT.loadResourceScript用法类似
+RT.loadResourceScript("foo/bar/script.clj"):
+它要求你提供文件名（含 .clj），并且它主要关注源码文件的加载，
+不涉及加载编译后的 .class 文件。
+RT.load优先寻找class文件进行加载，找不到的话才去找clj文件。
+相比而言，这两者更类似，都与load-file大不相同。
+
 ## repl调试
 在HelloWorldPlugin类中通过静态函数startNRepl()启动。
 在插件初始化后启动，维持到openseach退出为止。
 可以通过calva连接，然后导入各种类，通过静态变量nodeclient
 执行opensearch查询，参考repltest.clj
 nodeclient在HelloWorldPlugin类中定义，在第一次执行prepareRequest获得赋值。
+
+## 编译生成class文件
+repl中直接执行
+  (set! *compile-path* ".")
+  (compile 'helloworldhandler) 
+之后，编译生成了class文件，但是是生成在/usr/share/opensearch目录下
+改为 (set! *compile-path* "plugins/helloworld")再编译就好了
+
+不需要在clj文件中定义:gen-class，也可以正常生成class文件。
+区别在于这样生成的class文件，只能被RT.load加载。
+如果加上:gen-class后生成的class文件，既可以通过RT.load加载（java找不到这个类），
+也可以在java内以与java对象相同的方式来调用。
+但即便加上:gen-class，本质上也只是套了一层壳，内部还是启动clojure环境来执行的。
+加不加性能完全相同。
 

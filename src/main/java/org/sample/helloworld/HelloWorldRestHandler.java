@@ -24,7 +24,7 @@ public class HelloWorldRestHandler extends BaseRestHandler {
     private static Var fn = null;
 
     static {
-        // fn = loadClojureScriptInProd("helloworldhandler");
+        fn = loadClojureScriptInProd("helloworldhandler");
     }
 
     private static Var loadClojureScriptInProd(String scriptPath) {
@@ -110,7 +110,7 @@ public class HelloWorldRestHandler extends BaseRestHandler {
 
         try {
             // 调用load-file方法加载脚本，直接获得 Var 对象，热更新
-            fn = loadClojureScriptInDev(SCRIPT_PATH);
+            // fn = loadClojureScriptInDev(SCRIPT_PATH);
 
             // 3. 返回 RestChannelConsumer，直接对 fn 进行 invoke
             return channel -> {
