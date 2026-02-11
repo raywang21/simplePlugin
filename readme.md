@@ -268,3 +268,9 @@ import org.opensearch.core.action.ActionListener;
 ## 关于calva连接时的报错信息含义
 如果服务真的退出了：当你用 Calva 连接时，报错应该是 ECONNREFUSED（连接被拒绝）。这就好比你要敲门，发现这家人根本没在家。
 你现在的报错：ECONNRESET（连接被重置）。这说明有人在家，也给你开了门（TCP 连接建立了），但是聊了两句后发现“语言不通”（比如 Calva 说了句 Clojure 话，服务器听不懂），然后直接把门关上了（断开连接）。
+
+## load-file加载文件的路径
+是启动java时的当前目录，可以用
+System.out.println(System.getProperty("user.dir"));获取到
+经测试，该目录是 /usr/share/opensearch
+
