@@ -41,23 +41,54 @@ clj꞉user꞉> 
 "Please see https://calva.io/output/#about-stdout-in-the-repl-window
 about why stdout printed to this file is prepended with `;` to be line comments."
 clj꞉user꞉> 
-; Execution error (ClassCastException) at user/eval8983 (REPL:1).
-; class java.lang.String cannot be cast to class clojure.lang.IFn (java.lang.String is in module java.base of loader 'bootstrap'; clojure.lang.IFn is in unnamed module of loader java.net.FactoryURLClassLoader @7890fbf9)
+org.sample.helloworld.GenericSearchWrapper
 clj꞉user꞉> 
-; Execution error (ClassCastException) at user/eval9215 (REPL:1).
-; class java.lang.String cannot be cast to class clojure.lang.IFn (java.lang.String is in module java.base of loader 'bootstrap'; clojure.lang.IFn is in unnamed module of loader java.net.FactoryURLClassLoader @7890fbf9)
+org.opensearch.core.action.ActionListener
 clj꞉user꞉> 
-"classes"
+java.util.concurrent.CountDownLatch
 clj꞉user꞉> 
-; Syntax error (IOException) compiling fn* at (helloworldhandler.clj:1:1).
-; No such file or directory
+; Syntax error compiling at (d:\RayWang250717\JavaProjects\BackEnd\simplePlugin\src\main\resources\repltestWithServerWrapper.clj:16:16).
+; No such namespace: HelloWorldPlugin
 clj꞉user꞉> 
-"."
+org.sample.helloworld.HelloWorldPlugin
 clj꞉user꞉> 
-helloworldhandler
+#'user/my-client
 clj꞉user꞉> 
-"plugins/helloworld"
+#'user/result-atom
 clj꞉user꞉> 
-helloworldhandler
+#object[org.opensearch.client.node.NodeClient 0x75141b05 "org.opensearch.client.node.NodeClient@75141b05"]
 clj꞉user꞉> 
-; nREPL Connection was closed
+#'user/my-wrapper
+clj꞉user꞉> 
+; Syntax error (IllegalArgumentException) compiling fn* at (d:\RayWang250717\JavaProjects\BackEnd\simplePlugin\src\main\resources\repltestWithServerWrapper.clj:21:1).
+; Unable to resolve classname: ResultCallback
+clj꞉user꞉> 
+org.sample.helloworld.ResultCallback
+clj꞉user꞉> 
+#'user/wrapped-callback
+clj꞉user꞉> 
+#'user/process-request
+clj꞉user꞉> 
+; Syntax error (IllegalArgumentException) compiling reify* at (d:\RayWang250717\JavaProjects\BackEnd\simplePlugin\src\main\resources\repltestWithServerWrapper.clj:73:24).
+; Can't define method not in interfaces: onFailure
+clj꞉user꞉> 
+; Syntax error compiling at (d:\RayWang250717\JavaProjects\BackEnd\simplePlugin\src\main\resources\repltestWithServerWrapper.clj:90:5).
+; No such namespace: TimeUnit
+clj꞉user꞉> 
+#'user/repl-process-request
+clj꞉user꞉> 
+#'user/test-params
+clj꞉user꞉> 
+; Indices: [opensearch_dashboards_sample_data_logs]
+; Query JSON: { "match_all": {} }
+; Size: 5 From: 0
+; [REPL] Waiting for result...
+; --- [Clojure Interceptor] Search Success ---
+; Result Preview: {"took":16,"timed_out":false,"_shards":{"total":1,"successful":1,"skipped":0,"failed":0},"hits":{"total":{"value":10000,"relation":"gte"},"max_score":1.0,"hits":[{"_index":"opensearch_dashboards_sampl
+; --------------------------------------------
+; [REPL] Response received.
+#'user/result-json
+clj꞉user꞉> 
+; {"took":16,"timed_out":false,"_shards":{"total":1,"successful":1,"skipped":0,"failed":0},"hits":{"total":{"value":10000,"relation":"gte"},"max_score":1.0,"hits":[{"_index":"opensearch_dashboards_sample_data_logs","_id":"YdzgQZwB6spl7vGtzYMS","_score":1.0,"_source":{"agent":"Mozilla/5.0 (X11; Linux x86_64; rv:6.0a1) Gecko/20110421 Firefox/6.0a1","bytes":6219,"clientip":"223.87.60.27","extension":"deb","geo":{"srcdest":"IN:US","src":"IN","dest":"US","coordinates":{"lat":39.41042861,"lon":-88.8454325}},"host":"artifacts.opensearch.org","index":"opensearch_dashboards_sample_data_logs","ip":"223.87.60.27","machine":{"ram":8589934592,"os":"win 8"},"memory":null,"message":"223.87.60.27 - - [2018-07-22T00:39:02.912Z] \"GET /opensearch/opensearch-1.0.0.deb_1 HTTP/1.1\" 200 6219 \"-\" \"Mozilla/5.0 (X11; Linux x86_64; rv:6.0a1) Gecko/20110421 Firefox/6.0a1\"","phpmemory":null,"referer":"http://twitter.com/success/wendy-lawrence","request":"/opensearch/opensearch-1.0.0.deb","response":200,"tags":["success","info"],"timestamp":"2026-02-01T00:39:02.912Z","url":"https://artifacts.opensearch.org/downloads/opensearch/opensearch-1.0.0.deb_1","utc_time":"2026-02-01T00:39:02.912Z","event":{"dataset":"sample_web_logs"}}},{"_index":"opensearch_dashboards_sample_data_logs","_id":"YtzgQZwB6spl7vGtzYMS","_score":1.0,"_source":{"agent":"Mozilla/5.0 (X11; Linux x86_64; rv:6.0a1) Gecko/20110421 Firefox/6.0a1","bytes":6850,"clientip":"130.246.123.197","extension":"","geo":{"srcdest":"JP:IN","src":"JP","dest":"IN","coordinates":{"lat":38.58338806,"lon":-86.46248778}},"host":"www.opensearch.org","index":"opensearch_dashboards_sample_data_logs","ip":"130.246.123.197","machine":{"ram":3221225472,"os":"win 8"},"memory":null,"message":"130.246.123.197 - - [2018-07-22T03:26:21.326Z] \"GET /beats/metricbeat_1 HTTP/1.1\" 200 6850 \"-\" \"Mozilla/5.0 (X11; Linux x86_64; rv:6.0a1) Gecko/20110421 Firefox/6.0a1\"","phpmemory":null,"referer":"http://www.opensearch-opensearch-opensearch.com/success/james-mcdivitt","request":"/beats/metricbeat","response":200,"tags":["success","info"],"timestamp":"2026-02-01T03:26:21.326Z","url":"https://www.opensearch.org/downloads/beats/metricbeat_1","utc_time":"2026-02-01T03:26:21.326Z","event":{"dataset":"sample_web_logs"}}},{"_index":"opensearch_dashboards_sample_data_logs","_id":"Y9zgQZwB6spl7vGtzYMS","_score":1.0,"_source":{"agent":"Mozilla/5.0 (X11; Linux i686) AppleWebKit/534.24 (KHTML, like Gecko) Chrome/11.0.696.50 Safari/534.24","bytes":0,"clientip":"120.49.143.213","extension":"css","geo":{"srcdest":"CO:DE","src":"CO","dest":"DE","coordinates":{"lat":36.96015,"lon":-78.18499861}},"host":"cdn.opensearch-opensearch-opensearch.org","index":"opensearch_dashboards_sample_data_logs","ip":"120.49.143.213","machine":{"ram":20401094656,"os":"ios"},"memory":null,"message":"120.49.143.213 - - [2018-07-22T03:30:25.131Z] \"GET /styles/main.css_1 HTTP/1.1\" 503 0 \"-\" \"Mozilla/5.0 (X11; Linux i686) AppleWebKit/534.24 (KHTML, like Gecko) Chrome/11.0.696.50 Safari/534.24\"","phpmemory":null,"referer":"http://twitter.com/success/konstantin-feoktistov","request":"/styles/main.css","response":503,"tags":["success","login"],"timestamp":"2026-02-01T03:30:25.131Z","url":"https://cdn.opensearch-opensearch-opensearch.org/styles/main.css_1","utc_time":"2026-02-01T03:30:25.131Z","event":{"dataset":"sample_web_logs"}}},{"_index":"opensearch_dashboards_sample_data_logs","_id":"ZNzgQZwB6spl7vGtzYMS","_score":1.0,"_source":{"agent":"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1; SV1; .NET CLR 1.1.4322)","bytes":14113,"clientip":"99.74.118.237","extension":"deb","geo":{"srcdest":"LK:IN","src":"LK","dest":"IN","coordinates":{"lat":48.31140472,"lon":-114.2550694}},"host":"artifacts.opensearch.org","index":"opensearch_dashboards_sample_data_logs","ip":"99.74.118.237","machine":{"ram":11811160064,"os":"ios"},"memory":null,"message":"99.74.118.237 - - [2018-07-22T03:34:43.399Z] \"GET /beats/metricbeat/metricbeat-6.3.2-amd64.deb_1 HTTP/1.1\" 200 14113 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1; SV1; .NET CLR 1.1.4322)\"","phpmemory":null,"referer":"http://www.opensearch-opensearch-opensearch.com/success/charles-camarda","request":"/beats/metricbeat/metricbeat-6.3.2-amd64.deb","response":200,"tags":["success","info"],"timestamp":"2026-02-01T03:34:43.399Z","url":"https://artifacts.opensearch.org/downloads/beats/metricbeat/metricbeat-6.3.2-amd64.deb_1","utc_time":"2026-02-01T03:34:43.399Z","event":{"dataset":"sample_web_logs"}}},{"_index":"opensearch_dashboards_sample_data_logs","_id":"ZdzgQZwB6spl7vGtzYMS","_score":1.0,"_source":{"agent":"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1; SV1; .NET CLR 1.1.4322)","bytes":2492,"clientip":"177.111.217.54","extension":"","geo":{"srcdest":"MZ:US","src":"MZ","dest":"US","coordinates":{"lat":46.77917333,"lon":-105.3047083}},"host":"www.opensearch.org","index":"opensearch_dashboards_sample_data_logs","ip":"177.111.217.54","machine":{"ram":9663676416,"os":"win 7"},"memory":null,"message":"177.111.217.54 - - [2018-07-22T03:37:04.863Z] \"GET /enterprise_1 HTTP/1.1\" 200 2492 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1; SV1; .NET CLR 1.1.4322)\"","phpmemory":null,"referer":"http://twitter.com/success/gregory-harbaugh","request":"/enterprise","response":200,"tags":["success","info"],"timestamp":"2026-02-01T03:37:04.863Z","url":"https://www.opensearch.org/downloads/enterprise_1","utc_time":"2026-02-01T03:37:04.863Z","event":{"dataset":"sample_web_logs"}}}]}}
+nil
+clj꞉user꞉> 
