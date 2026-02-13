@@ -174,11 +174,28 @@ opensearch启动参数：
     permission java.io.FilePermission "/usr/share/opensearch/plugins/helloworld/libs/-", "read";
     permission java.io.FilePermission "/usr/share/opensearch/plugins/helloworld/-", "read";
     permission java.lang.RuntimePermission "createClassLoader";
-    permission java.security.AllPermission;
 事实证明：
 1、加在opensearch_security.policy中有用，加在plugin-security.policy中没用
-2、加这一句permission java.security.AllPermission就够，其余的大多可以不需要
-java.lang.RuntimePermission "setContextClassLoader"
+2、加这两句就够，其余的大多可以不需要
+permission java.security.AllPermission（没有的话，clojure的RT加载会报错）
+java.lang.RuntimePermission "setContextClassLoader"（没有的话，在java中startNRepl时setContextClassLoader就会报错）
+
+## java security manager有BUG
+测试哪个policy文件起到作用，可以在里面加入一行 # 测试，看看启动时会不会有错误提示。
+1、经测试，opensearch_security.policy和plugin-security.policy在opensearch启动时都在读取
+2、在opensearch_security.policy中写permission java.security.AllPermission;
+在plugin-security.policy中写java.lang.RuntimePermission "setContextClassLoader"，可以。反过来不行。删除plugin-security.policy中的java.lang.RuntimePermission "setContextClassLoader"，系统正常运行。
+3、似乎HelloWorldPlugin类的static代码执行时，只有opensearch_security.policy中的才起作用，plugin-security.policy中的设置还不起作用。
+
+去掉static代码后，在执行prepareRequest时，报错java.security.AccessControlException: access denied ("java.lang.RuntimePermission" "getClassLoader")，把plugin-security.policy设置成grant {
+    permission java.lang.RuntimePermission "getClassLoader";
+    permission java.security.AllPermission;
+};
+这样也没有用。似乎plugin-security.policy虽然被读取，但完全没有生效，只有设置在全局策略才有用
+
+虽然 OpenSearch 启动时会读取并验证 plugin-security.policy 的语法（你改错文件它就报错），但在实际的运行时权限检查（Runtime Check）中，它并没有把这个文件里的权限真正合并到 JVM 的 SecurityManager 中。
+
+这可能是该版本 OpenSearch Docker 镜像的一个 bug，或者是其内部类加载器实现的差异（没有将 PluginClassLoader 的 ProtectionDomain 正确绑定到策略）。
 
 # 实践证明opensearch插件的依赖路径是插件根目录，而不是libs目录。
 无论对于2.17.0，还是对于2.19.4。
@@ -327,4 +344,3 @@ repl中直接执行
 也可以在java内以与java对象相同的方式来调用。
 但即便加上:gen-class，本质上也只是套了一层壳，内部还是启动clojure环境来执行的。
 加不加性能完全相同。
-

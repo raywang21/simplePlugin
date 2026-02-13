@@ -41,54 +41,173 @@ clj꞉user꞉> 
 "Please see https://calva.io/output/#about-stdout-in-the-repl-window
 about why stdout printed to this file is prepended with `;` to be line comments."
 clj꞉user꞉> 
-org.sample.helloworld.GenericSearchWrapper
-clj꞉user꞉> 
-org.opensearch.core.action.ActionListener
-clj꞉user꞉> 
-java.util.concurrent.CountDownLatch
-clj꞉user꞉> 
-; Syntax error compiling at (d:\RayWang250717\JavaProjects\BackEnd\simplePlugin\src\main\resources\repltestWithServerWrapper.clj:16:16).
-; No such namespace: HelloWorldPlugin
-clj꞉user꞉> 
-org.sample.helloworld.HelloWorldPlugin
-clj꞉user꞉> 
-#'user/my-client
-clj꞉user꞉> 
-#'user/result-atom
-clj꞉user꞉> 
-#object[org.opensearch.client.node.NodeClient 0x75141b05 "org.opensearch.client.node.NodeClient@75141b05"]
-clj꞉user꞉> 
-#'user/my-wrapper
-clj꞉user꞉> 
-; Syntax error (IllegalArgumentException) compiling fn* at (d:\RayWang250717\JavaProjects\BackEnd\simplePlugin\src\main\resources\repltestWithServerWrapper.clj:21:1).
-; Unable to resolve classname: ResultCallback
-clj꞉user꞉> 
-org.sample.helloworld.ResultCallback
-clj꞉user꞉> 
-#'user/wrapped-callback
-clj꞉user꞉> 
-#'user/process-request
-clj꞉user꞉> 
-; Syntax error (IllegalArgumentException) compiling reify* at (d:\RayWang250717\JavaProjects\BackEnd\simplePlugin\src\main\resources\repltestWithServerWrapper.clj:73:24).
-; Can't define method not in interfaces: onFailure
-clj꞉user꞉> 
-; Syntax error compiling at (d:\RayWang250717\JavaProjects\BackEnd\simplePlugin\src\main\resources\repltestWithServerWrapper.clj:90:5).
-; No such namespace: TimeUnit
-clj꞉user꞉> 
-#'user/repl-process-request
-clj꞉user꞉> 
-#'user/test-params
-clj꞉user꞉> 
-; Indices: [opensearch_dashboards_sample_data_logs]
-; Query JSON: { "match_all": {} }
-; Size: 5 From: 0
-; [REPL] Waiting for result...
-; --- [Clojure Interceptor] Search Success ---
-; Result Preview: {"took":16,"timed_out":false,"_shards":{"total":1,"successful":1,"skipped":0,"failed":0},"hits":{"total":{"value":10000,"relation":"gte"},"max_score":1.0,"hits":[{"_index":"opensearch_dashboards_sampl
-; --------------------------------------------
-; [REPL] Response received.
-#'user/result-json
-clj꞉user꞉> 
-; {"took":16,"timed_out":false,"_shards":{"total":1,"successful":1,"skipped":0,"failed":0},"hits":{"total":{"value":10000,"relation":"gte"},"max_score":1.0,"hits":[{"_index":"opensearch_dashboards_sample_data_logs","_id":"YdzgQZwB6spl7vGtzYMS","_score":1.0,"_source":{"agent":"Mozilla/5.0 (X11; Linux x86_64; rv:6.0a1) Gecko/20110421 Firefox/6.0a1","bytes":6219,"clientip":"223.87.60.27","extension":"deb","geo":{"srcdest":"IN:US","src":"IN","dest":"US","coordinates":{"lat":39.41042861,"lon":-88.8454325}},"host":"artifacts.opensearch.org","index":"opensearch_dashboards_sample_data_logs","ip":"223.87.60.27","machine":{"ram":8589934592,"os":"win 8"},"memory":null,"message":"223.87.60.27 - - [2018-07-22T00:39:02.912Z] \"GET /opensearch/opensearch-1.0.0.deb_1 HTTP/1.1\" 200 6219 \"-\" \"Mozilla/5.0 (X11; Linux x86_64; rv:6.0a1) Gecko/20110421 Firefox/6.0a1\"","phpmemory":null,"referer":"http://twitter.com/success/wendy-lawrence","request":"/opensearch/opensearch-1.0.0.deb","response":200,"tags":["success","info"],"timestamp":"2026-02-01T00:39:02.912Z","url":"https://artifacts.opensearch.org/downloads/opensearch/opensearch-1.0.0.deb_1","utc_time":"2026-02-01T00:39:02.912Z","event":{"dataset":"sample_web_logs"}}},{"_index":"opensearch_dashboards_sample_data_logs","_id":"YtzgQZwB6spl7vGtzYMS","_score":1.0,"_source":{"agent":"Mozilla/5.0 (X11; Linux x86_64; rv:6.0a1) Gecko/20110421 Firefox/6.0a1","bytes":6850,"clientip":"130.246.123.197","extension":"","geo":{"srcdest":"JP:IN","src":"JP","dest":"IN","coordinates":{"lat":38.58338806,"lon":-86.46248778}},"host":"www.opensearch.org","index":"opensearch_dashboards_sample_data_logs","ip":"130.246.123.197","machine":{"ram":3221225472,"os":"win 8"},"memory":null,"message":"130.246.123.197 - - [2018-07-22T03:26:21.326Z] \"GET /beats/metricbeat_1 HTTP/1.1\" 200 6850 \"-\" \"Mozilla/5.0 (X11; Linux x86_64; rv:6.0a1) Gecko/20110421 Firefox/6.0a1\"","phpmemory":null,"referer":"http://www.opensearch-opensearch-opensearch.com/success/james-mcdivitt","request":"/beats/metricbeat","response":200,"tags":["success","info"],"timestamp":"2026-02-01T03:26:21.326Z","url":"https://www.opensearch.org/downloads/beats/metricbeat_1","utc_time":"2026-02-01T03:26:21.326Z","event":{"dataset":"sample_web_logs"}}},{"_index":"opensearch_dashboards_sample_data_logs","_id":"Y9zgQZwB6spl7vGtzYMS","_score":1.0,"_source":{"agent":"Mozilla/5.0 (X11; Linux i686) AppleWebKit/534.24 (KHTML, like Gecko) Chrome/11.0.696.50 Safari/534.24","bytes":0,"clientip":"120.49.143.213","extension":"css","geo":{"srcdest":"CO:DE","src":"CO","dest":"DE","coordinates":{"lat":36.96015,"lon":-78.18499861}},"host":"cdn.opensearch-opensearch-opensearch.org","index":"opensearch_dashboards_sample_data_logs","ip":"120.49.143.213","machine":{"ram":20401094656,"os":"ios"},"memory":null,"message":"120.49.143.213 - - [2018-07-22T03:30:25.131Z] \"GET /styles/main.css_1 HTTP/1.1\" 503 0 \"-\" \"Mozilla/5.0 (X11; Linux i686) AppleWebKit/534.24 (KHTML, like Gecko) Chrome/11.0.696.50 Safari/534.24\"","phpmemory":null,"referer":"http://twitter.com/success/konstantin-feoktistov","request":"/styles/main.css","response":503,"tags":["success","login"],"timestamp":"2026-02-01T03:30:25.131Z","url":"https://cdn.opensearch-opensearch-opensearch.org/styles/main.css_1","utc_time":"2026-02-01T03:30:25.131Z","event":{"dataset":"sample_web_logs"}}},{"_index":"opensearch_dashboards_sample_data_logs","_id":"ZNzgQZwB6spl7vGtzYMS","_score":1.0,"_source":{"agent":"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1; SV1; .NET CLR 1.1.4322)","bytes":14113,"clientip":"99.74.118.237","extension":"deb","geo":{"srcdest":"LK:IN","src":"LK","dest":"IN","coordinates":{"lat":48.31140472,"lon":-114.2550694}},"host":"artifacts.opensearch.org","index":"opensearch_dashboards_sample_data_logs","ip":"99.74.118.237","machine":{"ram":11811160064,"os":"ios"},"memory":null,"message":"99.74.118.237 - - [2018-07-22T03:34:43.399Z] \"GET /beats/metricbeat/metricbeat-6.3.2-amd64.deb_1 HTTP/1.1\" 200 14113 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1; SV1; .NET CLR 1.1.4322)\"","phpmemory":null,"referer":"http://www.opensearch-opensearch-opensearch.com/success/charles-camarda","request":"/beats/metricbeat/metricbeat-6.3.2-amd64.deb","response":200,"tags":["success","info"],"timestamp":"2026-02-01T03:34:43.399Z","url":"https://artifacts.opensearch.org/downloads/beats/metricbeat/metricbeat-6.3.2-amd64.deb_1","utc_time":"2026-02-01T03:34:43.399Z","event":{"dataset":"sample_web_logs"}}},{"_index":"opensearch_dashboards_sample_data_logs","_id":"ZdzgQZwB6spl7vGtzYMS","_score":1.0,"_source":{"agent":"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1; SV1; .NET CLR 1.1.4322)","bytes":2492,"clientip":"177.111.217.54","extension":"","geo":{"srcdest":"MZ:US","src":"MZ","dest":"US","coordinates":{"lat":46.77917333,"lon":-105.3047083}},"host":"www.opensearch.org","index":"opensearch_dashboards_sample_data_logs","ip":"177.111.217.54","machine":{"ram":9663676416,"os":"win 7"},"memory":null,"message":"177.111.217.54 - - [2018-07-22T03:37:04.863Z] \"GET /enterprise_1 HTTP/1.1\" 200 2492 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1; SV1; .NET CLR 1.1.4322)\"","phpmemory":null,"referer":"http://twitter.com/success/gregory-harbaugh","request":"/enterprise","response":200,"tags":["success","info"],"timestamp":"2026-02-01T03:37:04.863Z","url":"https://www.opensearch.org/downloads/enterprise_1","utc_time":"2026-02-01T03:37:04.863Z","event":{"dataset":"sample_web_logs"}}}]}}
 nil
 clj꞉user꞉> 
+; {"java.specification.version" "21", "log4j.shutdownHookEnabled" "false", "sun.arch.data.model" "64", "java.vendor.url" "https://adoptium.net/", "sun.boot.library.path" "/usr/share/opensearch/jdk/lib", "sun.java.command" "org.opensearch.bootstrap.OpenSearch -Ediscovery.type=single-node", "jdk.debug" "release", "io.netty.noKeySetOptimization" "true", "java.specification.vendor" "Oracle Corporation", "java.version.date" "2025-07-15", "java.home" "/usr/share/opensearch/jdk", "java.vm.specification.vendor" "Oracle Corporation", "jdk.attach.allowAttachSelf" "true", "java.specification.name" "Java Platform API Specification", "sun.management.compiler" "HotSpot 64-Bit Tiered Compilers", "java.runtime.version" "21.0.8+9-LTS", "file.encoding" "UTF-8", "opensearch.bundled_jdk" "true", "jnidispatch.path" "/usr/share/opensearch/.cache/JNA/temp/jna14321408771655707457.tmp", "java.vendor.version" "Temurin-21.0.8+9", "clk.tck" "100", "java.io.tmpdir" "/tmp/opensearch-4803955216903553721", "java.version" "21.0.8", "java.vm.specification.name" "Java Virtual Machine Specification", "native.encoding" "ANSI_X3.4-1968", "java.library.path" "/usr/share/opensearch/plugins/opensearch-knn/lib:/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib", "java.vendor" "Eclipse Adoptium", "stderr.encoding" "ANSI_X3.4-1968", "sun.io.unicode.encoding" "UnicodeLittle", "log4j2.disable.jmx" "true", "io.netty.recycler.maxCapacityPerThread" "0", "user.timezone" "UTC", "java.vm.specification.version" "21", "os.name" "Linux", "opensearch.path.conf" "/usr/share/opensearch/config", "user.home" "/usr/share/opensearch", "opensearch.networkaddress.cache.negative.ttl" "10", "java.awt.headless" "true", "io.netty.allocator.numDirectArenas" "0", "java.security.manager" "allow", "stdout.encoding" "ANSI_X3.4-1968", "path.separator" ":", "os.version" "6.6.87.2-microsoft-standard-WSL2", "jna.nosys" "true", "java.vm.name" "OpenJDK 64-Bit Server VM", "opensearch.path.home" "/usr/share/opensearch", "os.arch" "amd64", "java.vm.info" "mixed mode, sharing", "java.class.version" "65.0", "jdk.tls.rejectClientInitiatedRenegotiation" "true", "sun.jnu.encoding" "ANSI_X3.4-1968", "opensearch.distribution.type" "tar", "file.separator" "/", "java.vm.compressedOopsMode" "32-bit", "line.separator" "\n", "io.netty.noUnsafe" "true", "user.name" "opensearch", "opensearch.logs.cluster_name" "docker-cluster", "java.security.policy" "/usr/share/opensearch/config/opensearch-performance-analyzer/opensearch_security.policy", "jna.loaded" "true", "opensearch.cgroups.hierarchy.override" "/", "opensearch.logs.node_name" "6d4afdc521f7", "java.class.path" "/usr/share/opensearch/lib/lucene-suggest-9.12.3.jar:/usr/share/opensearch/lib/opensearch-telemetry-2.19.4.jar:/usr/share/opensearch/lib/opensearch-compress-2.19.4.jar:/usr/share/opensearch/lib/jts-core-1.15.0.jar:/usr/share/opensearch/lib/opensearch-core-2.19.4.jar:/usr/share/opensearch/lib/jopt-simple-5.0.4.jar:/usr/share/opensearch/lib/opensearch-x-content-2.19.4.jar:/usr/share/opensearch/lib/jna-5.13.0.jar:/usr/share/opensearch/lib/lucene-join-9.12.3.jar:/usr/share/opensearch/lib/t-digest-3.2.jar:/usr/share/opensearch/lib/lucene-queries-9.12.3.jar:/usr/share/opensearch/lib/jzlib-1.1.3.jar:/usr/share/opensearch/lib/reactor-core-3.7.5.jar:/usr/share/opensearch/lib/log4j-jul-2.21.0.jar:/usr/share/opensearch/lib/reactive-streams-1.0.4.jar:/usr/share/opensearch/lib/zstd-jni-1.5.5-5.jar:/usr/share/opensearch/lib/log4j-core-2.21.0.jar:/usr/share/opensearch/lib/lucene-queryparser-9.12.3.jar:/usr/share/opensearch/lib/log4j-api-2.21.0.jar:/usr/share/opensearch/lib/opensearch-launchers-2.19.4.jar:/usr/share/opensearch/lib/opensearch-geo-2.19.4.jar:/usr/share/opensearch/lib/opensearch-task-commons-2.19.4.jar:/usr/share/opensearch/lib/jakarta.annotation-api-1.3.5.jar:/usr/share/opensearch/lib/java-version-checker-2.19.4.jar:/usr/share/opensearch/lib/spatial4j-0.7.jar:/usr/share/opensearch/lib/lucene-sandbox-9.12.3.jar:/usr/share/opensearch/lib/lucene-spatial-extras-9.12.3.jar:/usr/share/opensearch/lib/jackson-dataformat-yaml-2.18.2.jar:/usr/share/opensearch/lib/lucene-grouping-9.12.3.jar:/usr/share/opensearch/lib/opensearch-common-2.19.4.jar:/usr/share/opensearch/lib/opensearch-2.19.4.jar:/usr/share/opensearch/lib/lucene-analysis-common-9.12.3.jar:/usr/share/opensearch/lib/opensearch-plugin-classloader-2.19.4.jar:/usr/share/opensearch/lib/opensearch-secure-sm-2.19.4.jar:/usr/share/opensearch/lib/protobuf-java-3.25.5.jar:/usr/share/opensearch/lib/lucene-memory-9.12.3.jar:/usr/share/opensearch/lib/lucene-backward-codecs-9.12.3.jar:/usr/share/opensearch/lib/lucene-highlighter-9.12.3.jar:/usr/share/opensearch/lib/lucene-misc-9.12.3.jar:/usr/share/opensearch/lib/opensearch-cli-2.19.4.jar:/usr/share/opensearch/lib/snakeyaml-2.1.jar:/usr/share/opensearch/lib/jackson-dataformat-cbor-2.18.2.jar:/usr/share/opensearch/lib/RoaringBitmap-1.3.0.jar:/usr/share/opensearch/lib/jackson-dataformat-smile-2.18.2.jar:/usr/share/opensearch/lib/joda-time-2.12.7.jar:/usr/share/opensearch/lib/jackson-core-2.18.2.jar:/usr/share/opensearch/lib/lucene-spatial3d-9.12.3.jar:/usr/share/opensearch/lib/HdrHistogram-2.2.2.jar:/usr/share/opensearch/lib/lucene-core-9.12.3.jar", "java.vm.vendor" "Eclipse Adoptium", "java.locale.providers" "SPI,COMPAT", "user.country" "US", "sun.java.launcher" "SUN_STANDARD", "sun.cpu.endian" "little", "user.language" "en", "opensearch.networkaddress.cache.ttl" "60", "opensearch.set.netty.runtime.available.processors" "false", "opensearch.logs.base_path" "/usr/share/opensearch/logs", "java.runtime.name" "OpenJDK Runtime Environment", "jna.platform.library.path" "/usr/lib64:/lib64:/usr/lib:/lib", "java.vendor.url.bug" "https://github.com/adoptium/adoptium-support/issues", "java.util.concurrent.ForkJoinPool.common.threadFactory" "org.opensearch.secure_sm.SecuredForkJoinWorkerThreadFactory", "user.dir" "/usr/share/opensearch", "java.util.logging.manager" "org.apache.logging.log4j.jul.LogManager", "java.vm.version" "21.0.8+9-LTS", "apple.awt.UIElement" "true"}
+nil
+clj꞉user꞉> 
+#'user/sys-props
+clj꞉user꞉> 
+("stderr.encoding"
+ "sun.management.compiler"
+ "io.netty.recycler.maxCapacityPerThread"
+ "java.vm.info"
+ "java.security.manager"
+ "sun.boot.library.path"
+ "path.separator"
+ "user.dir"
+ "java.locale.providers"
+ "java.vm.specification.vendor"
+ "user.country"
+ "java.vendor.url"
+ "java.specification.name"
+ "opensearch.bundled_jdk"
+ "line.separator"
+ "java.util.logging.manager"
+ "sun.cpu.endian"
+ "opensearch.set.netty.runtime.available.processors"
+ "java.vm.version"
+ "java.security.policy"
+ "sun.java.launcher"
+ "apple.awt.UIElement"
+ "opensearch.path.conf"
+ "opensearch.logs.node_name"
+ "java.vendor"
+ "log4j2.disable.jmx"
+ "native.encoding"
+ "java.specification.vendor"
+ "java.vm.compressedOopsMode"
+ "jna.platform.library.path"
+ "java.vm.specification.version"
+ "java.io.tmpdir"
+ "java.home"
+ "io.netty.allocator.numDirectArenas"
+ "java.class.path"
+ "java.util.concurrent.ForkJoinPool.common.threadFactory"
+ "java.runtime.version"
+ "opensearch.networkaddress.cache.ttl"
+ "jdk.tls.rejectClientInitiatedRenegotiation"
+ "opensearch.networkaddress.cache.negative.ttl"
+ "stdout.encoding"
+ "java.vm.vendor"
+ "opensearch.logs.cluster_name"
+ "jna.loaded"
+ "user.language"
+ "opensearch.distribution.type"
+ "clk.tck"
+ "java.vm.name"
+ "java.version"
+ "os.arch"
+ ...)
+clj꞉user꞉> 
+nil
+clj꞉user꞉> 
+"/usr/share/opensearch/jdk"
+clj꞉user꞉> 
+nil
+clj꞉user꞉> 
+; Syntax error reading source at (REPL:92:52).
+; Unmatched delimiter: ]
+clj꞉user꞉> 
+; sun.boot.library.path=/usr/share/opensearch/jdk/lib
+; path.separator=:
+; opensearch.path.conf=/usr/share/opensearch/config
+; jna.platform.library.path=/usr/lib64:/lib64:/usr/lib:/lib
+; java.class.path=/usr/share/opensearch/lib/lucene-suggest-9.12.3.jar:/usr/share/opensearch/lib/opensearch-telemetry-2.19.4.jar:/usr/share/opensearch/lib/opensearch-compress-2.19.4.jar:/usr/share/opensearch/lib/jts-core-1.15.0.jar:/usr/share/opensearch/lib/opensearch-core-2.19.4.jar:/usr/share/opensearch/lib/jopt-simple-5.0.4.jar:/usr/share/opensearch/lib/opensearch-x-content-2.19.4.jar:/usr/share/opensearch/lib/jna-5.13.0.jar:/usr/share/opensearch/lib/lucene-join-9.12.3.jar:/usr/share/opensearch/lib/t-digest-3.2.jar:/usr/share/opensearch/lib/lucene-queries-9.12.3.jar:/usr/share/opensearch/lib/jzlib-1.1.3.jar:/usr/share/opensearch/lib/reactor-core-3.7.5.jar:/usr/share/opensearch/lib/log4j-jul-2.21.0.jar:/usr/share/opensearch/lib/reactive-streams-1.0.4.jar:/usr/share/opensearch/lib/zstd-jni-1.5.5-5.jar:/usr/share/opensearch/lib/log4j-core-2.21.0.jar:/usr/share/opensearch/lib/lucene-queryparser-9.12.3.jar:/usr/share/opensearch/lib/log4j-api-2.21.0.jar:/usr/share/opensearch/lib/opensearch-launchers-2.19.4.jar:/usr/share/opensearch/lib/opensearch-geo-2.19.4.jar:/usr/share/opensearch/lib/opensearch-task-commons-2.19.4.jar:/usr/share/opensearch/lib/jakarta.annotation-api-1.3.5.jar:/usr/share/opensearch/lib/java-version-checker-2.19.4.jar:/usr/share/opensearch/lib/spatial4j-0.7.jar:/usr/share/opensearch/lib/lucene-sandbox-9.12.3.jar:/usr/share/opensearch/lib/lucene-spatial-extras-9.12.3.jar:/usr/share/opensearch/lib/jackson-dataformat-yaml-2.18.2.jar:/usr/share/opensearch/lib/lucene-grouping-9.12.3.jar:/usr/share/opensearch/lib/opensearch-common-2.19.4.jar:/usr/share/opensearch/lib/opensearch-2.19.4.jar:/usr/share/opensearch/lib/lucene-analysis-common-9.12.3.jar:/usr/share/opensearch/lib/opensearch-plugin-classloader-2.19.4.jar:/usr/share/opensearch/lib/opensearch-secure-sm-2.19.4.jar:/usr/share/opensearch/lib/protobuf-java-3.25.5.jar:/usr/share/opensearch/lib/lucene-memory-9.12.3.jar:/usr/share/opensearch/lib/lucene-backward-codecs-9.12.3.jar:/usr/share/opensearch/lib/lucene-highlighter-9.12.3.jar:/usr/share/opensearch/lib/lucene-misc-9.12.3.jar:/usr/share/opensearch/lib/opensearch-cli-2.19.4.jar:/usr/share/opensearch/lib/snakeyaml-2.1.jar:/usr/share/opensearch/lib/jackson-dataformat-cbor-2.18.2.jar:/usr/share/opensearch/lib/RoaringBitmap-1.3.0.jar:/usr/share/opensearch/lib/jackson-dataformat-smile-2.18.2.jar:/usr/share/opensearch/lib/joda-time-2.12.7.jar:/usr/share/opensearch/lib/jackson-core-2.18.2.jar:/usr/share/opensearch/lib/lucene-spatial3d-9.12.3.jar:/usr/share/opensearch/lib/HdrHistogram-2.2.2.jar:/usr/share/opensearch/lib/lucene-core-9.12.3.jar
+; opensearch.logs.base_path=/usr/share/opensearch/logs
+; jnidispatch.path=/usr/share/opensearch/.cache/JNA/temp/jna14321408771655707457.tmp
+; java.library.path=/usr/share/opensearch/plugins/opensearch-knn/lib:/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib
+; opensearch.path.home=/usr/share/opensearch
+nil
+clj꞉user꞉> 
+nil
+clj꞉user꞉> 
+; opensearch.bundled_jdk=true
+; opensearch.set.netty.runtime.available.processors=false
+; opensearch.path.conf=/usr/share/opensearch/config
+; opensearch.logs.node_name=6d4afdc521f7
+; opensearch.networkaddress.cache.ttl=60
+; opensearch.networkaddress.cache.negative.ttl=10
+; opensearch.logs.cluster_name=docker-cluster
+; opensearch.distribution.type=tar
+; opensearch.logs.base_path=/usr/share/opensearch/logs
+; opensearch.path.home=/usr/share/opensearch
+; opensearch.cgroups.hierarchy.override=/
+nil
+clj꞉user꞉> 
+; nREPL Connection was closed
+; Connecting using "Generic" project type.
+; You can make Calva auto-select this.
+;   - See https://calva.io/connect-sequences/
+; 
+
+; Connecting ...
+; Reading port file: file:///d%3A/RayWang250717/JavaProjects/BackEnd/simplePlugin/.nrepl-port ...
+; Using host:port localhost:7888 ...
+; Hooking up nREPL sessions ...
+; Connected session: clj
+; Evaluating code from settings: 'calva.autoEvaluateCode.onConnect.clj'
+nil
+clj꞉user꞉> 
+nil
+clj꞉user꞉> 
+; {"java.specification.version" "21", "log4j.shutdownHookEnabled" "false", "sun.arch.data.model" "64", "java.vendor.url" "https://adoptium.net/", "sun.boot.library.path" "/usr/share/opensearch/jdk/lib", "sun.java.command" "org.opensearch.bootstrap.OpenSearch -Ediscovery.type=single-node", "jdk.debug" "release", "io.netty.noKeySetOptimization" "true", "java.specification.vendor" "Oracle Corporation", "java.version.date" "2025-07-15", "java.home" "/usr/share/opensearch/jdk", "java.vm.specification.vendor" "Oracle Corporation", "jdk.attach.allowAttachSelf" "true", "java.specification.name" "Java Platform API Specification", "sun.management.compiler" "HotSpot 64-Bit Tiered Compilers", "java.runtime.version" "21.0.8+9-LTS", "file.encoding" "UTF-8", "opensearch.bundled_jdk" "true", "jnidispatch.path" "/usr/share/opensearch/.cache/JNA/temp/jna16562484754974305693.tmp", "java.vendor.version" "Temurin-21.0.8+9", "clk.tck" "100", "java.io.tmpdir" "/tmp/opensearch-18255235761865009302", "java.version" "21.0.8", "java.vm.specification.name" "Java Virtual Machine Specification", "native.encoding" "ANSI_X3.4-1968", "java.library.path" "/usr/share/opensearch/plugins/opensearch-knn/lib:/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib", "java.vendor" "Eclipse Adoptium", "stderr.encoding" "ANSI_X3.4-1968", "sun.io.unicode.encoding" "UnicodeLittle", "log4j2.disable.jmx" "true", "io.netty.recycler.maxCapacityPerThread" "0", "user.timezone" "UTC", "java.vm.specification.version" "21", "os.name" "Linux", "opensearch.path.conf" "/usr/share/opensearch/config", "user.home" "/usr/share/opensearch", "opensearch.networkaddress.cache.negative.ttl" "10", "java.awt.headless" "true", "io.netty.allocator.numDirectArenas" "0", "java.security.manager" "allow", "stdout.encoding" "ANSI_X3.4-1968", "path.separator" ":", "os.version" "6.6.87.2-microsoft-standard-WSL2", "jna.nosys" "true", "java.vm.name" "OpenJDK 64-Bit Server VM", "opensearch.path.home" "/usr/share/opensearch", "os.arch" "amd64", "java.vm.info" "mixed mode, sharing", "java.class.version" "65.0", "jdk.tls.rejectClientInitiatedRenegotiation" "true", "sun.jnu.encoding" "ANSI_X3.4-1968", "opensearch.distribution.type" "tar", "file.separator" "/", "java.vm.compressedOopsMode" "32-bit", "line.separator" "\n", "io.netty.noUnsafe" "true", "user.name" "opensearch", "opensearch.logs.cluster_name" "docker-cluster", "java.security.policy" "/usr/share/opensearch/config/opensearch-performance-analyzer/opensearch_security.policy", "jna.loaded" "true", "opensearch.cgroups.hierarchy.override" "/", "opensearch.logs.node_name" "6d4afdc521f7", "java.class.path" "/usr/share/opensearch/lib/lucene-suggest-9.12.3.jar:/usr/share/opensearch/lib/opensearch-telemetry-2.19.4.jar:/usr/share/opensearch/lib/opensearch-compress-2.19.4.jar:/usr/share/opensearch/lib/jts-core-1.15.0.jar:/usr/share/opensearch/lib/opensearch-core-2.19.4.jar:/usr/share/opensearch/lib/jopt-simple-5.0.4.jar:/usr/share/opensearch/lib/opensearch-x-content-2.19.4.jar:/usr/share/opensearch/lib/jna-5.13.0.jar:/usr/share/opensearch/lib/lucene-join-9.12.3.jar:/usr/share/opensearch/lib/t-digest-3.2.jar:/usr/share/opensearch/lib/lucene-queries-9.12.3.jar:/usr/share/opensearch/lib/jzlib-1.1.3.jar:/usr/share/opensearch/lib/reactor-core-3.7.5.jar:/usr/share/opensearch/lib/log4j-jul-2.21.0.jar:/usr/share/opensearch/lib/reactive-streams-1.0.4.jar:/usr/share/opensearch/lib/zstd-jni-1.5.5-5.jar:/usr/share/opensearch/lib/log4j-core-2.21.0.jar:/usr/share/opensearch/lib/lucene-queryparser-9.12.3.jar:/usr/share/opensearch/lib/log4j-api-2.21.0.jar:/usr/share/opensearch/lib/opensearch-launchers-2.19.4.jar:/usr/share/opensearch/lib/opensearch-geo-2.19.4.jar:/usr/share/opensearch/lib/opensearch-task-commons-2.19.4.jar:/usr/share/opensearch/lib/jakarta.annotation-api-1.3.5.jar:/usr/share/opensearch/lib/java-version-checker-2.19.4.jar:/usr/share/opensearch/lib/spatial4j-0.7.jar:/usr/share/opensearch/lib/lucene-sandbox-9.12.3.jar:/usr/share/opensearch/lib/lucene-spatial-extras-9.12.3.jar:/usr/share/opensearch/lib/jackson-dataformat-yaml-2.18.2.jar:/usr/share/opensearch/lib/lucene-grouping-9.12.3.jar:/usr/share/opensearch/lib/opensearch-common-2.19.4.jar:/usr/share/opensearch/lib/opensearch-2.19.4.jar:/usr/share/opensearch/lib/lucene-analysis-common-9.12.3.jar:/usr/share/opensearch/lib/opensearch-plugin-classloader-2.19.4.jar:/usr/share/opensearch/lib/opensearch-secure-sm-2.19.4.jar:/usr/share/opensearch/lib/protobuf-java-3.25.5.jar:/usr/share/opensearch/lib/lucene-memory-9.12.3.jar:/usr/share/opensearch/lib/lucene-backward-codecs-9.12.3.jar:/usr/share/opensearch/lib/lucene-highlighter-9.12.3.jar:/usr/share/opensearch/lib/lucene-misc-9.12.3.jar:/usr/share/opensearch/lib/opensearch-cli-2.19.4.jar:/usr/share/opensearch/lib/snakeyaml-2.1.jar:/usr/share/opensearch/lib/jackson-dataformat-cbor-2.18.2.jar:/usr/share/opensearch/lib/RoaringBitmap-1.3.0.jar:/usr/share/opensearch/lib/jackson-dataformat-smile-2.18.2.jar:/usr/share/opensearch/lib/joda-time-2.12.7.jar:/usr/share/opensearch/lib/jackson-core-2.18.2.jar:/usr/share/opensearch/lib/lucene-spatial3d-9.12.3.jar:/usr/share/opensearch/lib/HdrHistogram-2.2.2.jar:/usr/share/opensearch/lib/lucene-core-9.12.3.jar", "java.vm.vendor" "Eclipse Adoptium", "java.locale.providers" "SPI,COMPAT", "user.country" "US", "sun.java.launcher" "SUN_STANDARD", "sun.cpu.endian" "little", "user.language" "en", "opensearch.networkaddress.cache.ttl" "60", "opensearch.set.netty.runtime.available.processors" "false", "opensearch.logs.base_path" "/usr/share/opensearch/logs", "java.runtime.name" "OpenJDK Runtime Environment", "jna.platform.library.path" "/usr/lib64:/lib64:/usr/lib:/lib", "java.vendor.url.bug" "https://github.com/adoptium/adoptium-support/issues", "java.util.concurrent.ForkJoinPool.common.threadFactory" "org.opensearch.secure_sm.SecuredForkJoinWorkerThreadFactory", "user.dir" "/usr/share/opensearch", "java.util.logging.manager" "org.apache.logging.log4j.jul.LogManager", "java.vm.version" "21.0.8+9-LTS", "apple.awt.UIElement" "true"}
+nil
+clj꞉user꞉> 
+#'user/sys-props
+clj꞉user꞉> 
+("stderr.encoding"
+ "sun.management.compiler"
+ "io.netty.recycler.maxCapacityPerThread"
+ "java.vm.info"
+ "java.security.manager"
+ "sun.boot.library.path"
+ "path.separator"
+ "user.dir"
+ "java.locale.providers"
+ "java.vm.specification.vendor"
+ "user.country"
+ "java.vendor.url"
+ "java.specification.name"
+ "opensearch.bundled_jdk"
+ "line.separator"
+ "java.util.logging.manager"
+ "sun.cpu.endian"
+ "opensearch.set.netty.runtime.available.processors"
+ "java.vm.version"
+ "java.security.policy"
+ "sun.java.launcher"
+ "apple.awt.UIElement"
+ "opensearch.path.conf"
+ "opensearch.logs.node_name"
+ "java.vendor"
+ "log4j2.disable.jmx"
+ "native.encoding"
+ "java.specification.vendor"
+ "java.vm.compressedOopsMode"
+ "jna.platform.library.path"
+ "java.vm.specification.version"
+ "java.io.tmpdir"
+ "java.home"
+ "io.netty.allocator.numDirectArenas"
+ "java.class.path"
+ "java.util.concurrent.ForkJoinPool.common.threadFactory"
+ "java.runtime.version"
+ "opensearch.networkaddress.cache.ttl"
+ "jdk.tls.rejectClientInitiatedRenegotiation"
+ "opensearch.networkaddress.cache.negative.ttl"
+ "stdout.encoding"
+ "java.vm.vendor"
+ "opensearch.logs.cluster_name"
+ "jna.loaded"
+ "user.language"
+ "opensearch.distribution.type"
+ "clk.tck"
+ "java.vm.name"
+ "java.version"
+ "os.arch"
+ ...)
+clj꞉user꞉> 
+"/usr/share/opensearch/jdk"
+clj꞉user꞉> 
+; nREPL Connection was closed

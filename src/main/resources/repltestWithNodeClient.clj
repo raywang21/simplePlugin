@@ -80,7 +80,19 @@
   (doseq [hit (.getHits hits)]
     (println (.getSourceAsString hit)))
 
+  ;; 查看系统属性，确认 Java 和 OpenSearch 的环境
+  (require '[clojure.pprint :refer [pprint]])
+  (pprint (System/getProperties))
 
+  (def sys-props (into {} (System/getProperties)))
+  (keys sys-props)
+
+  (sys-props "java.home")
+  (sys-props "opensearch.home")
+
+  (doseq [k (keys (into {} (System/getProperties)))]
+    (when (clojure.string/includes? (str k) "opensearch")
+      (println (str k "=" (System/getProperty k)))))
 
   )
 

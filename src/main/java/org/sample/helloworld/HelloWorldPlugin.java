@@ -24,6 +24,16 @@ import java.util.function.Supplier;
 public class HelloWorldPlugin extends Plugin implements ActionPlugin {
     
     static {
+
+        try {
+        // 打印当前类（插件主类）的代码来源地址
+        System.out.println(">>> Plugin CodeSource URL: " + HelloWorldPlugin.class.getProtectionDomain().getCodeSource().getLocation());
+        // 打印 clojure 类的代码来源地址
+        System.out.println(">>> RT CodeSource URL: " + RT.class.getProtectionDomain().getCodeSource().getLocation());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
         startNRepl();
     }
 

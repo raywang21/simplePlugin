@@ -81,7 +81,7 @@ public class HelloWorldRestHandler extends BaseRestHandler {
     * @return Clojure 的 Var 对象
     * @throws Exception 加载失败抛出异常
     */
-    private static Var loadClojureScriptInDev(String scriptPath, String namespace, String functionName) throws Exception {
+    private Var loadClojureScriptInDev(String scriptPath, String namespace, String functionName) throws Exception {
         // 1. 在函数内部获取当前的类加载器
         ClassLoader originalTccl = Thread.currentThread().getContextClassLoader();
         ClassLoader pluginClassLoader = HelloWorldRestHandler.class.getClassLoader();

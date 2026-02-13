@@ -56,3 +56,20 @@ HelloWorldRestHandler 只有在你调用 getRestHandlers() 返回它，并且 Op
 Loading Clojure script from:
 [2026-02-11T06:02:56,574][INFO ][stdout                   ] [6d4afdc521f7] /usr/share/opensearch/lib/lucene-suggest-9.12.3.jar:/usr/share/opensearch/lib/opensearch-telemetry-2.19.4.jar:/usr/share/opensearch/lib/opensearch-compress-2.19.4.jar:/usr/share/opensearch/lib/jts-core-1.15.0.jar:/usr/share/opensearch/lib/opensearch-core-2.19.4.jar:/usr/share/opensearch/lib/jopt-simple-5.0.4.jar:/usr/share/opensearch/lib/opensearch-x-content-2.19.4.jar:/usr/share/opensearch/lib/jna-5.13.0.jar:/usr/share/opensearch/lib/lucene-join-9.12.3.jar:/usr/share/opensearch/lib/t-digest-3.2.jar:/usr/share/opensearch/lib/lucene-queries-9.12.3.jar:/usr/share/opensearch/lib/jzlib-1.1.3.jar:/usr/share/opensearch/lib/reactor-core-3.7.5.jar:/usr/share/opensearch/lib/log4j-jul-2.21.0.jar:/usr/share/opensearch/lib/reactive-streams-1.0.4.jar:/usr/share/opensearch/lib/zstd-jni-1.5.5-5.jar:/usr/share/opensearch/lib/log4j-core-2.21.0.jar:/usr/share/opensearch/lib/lucene-queryparser-9.12.3.jar:/usr/share/opensearch/lib/log4j-api-2.21.0.jar:/usr/share/opensearch/lib/opensearch-launchers-2.19.4.jar:/usr/share/opensearch/lib/opensearch-geo-2.19.4.jar:/usr/share/opensearch/lib/opensearch-task-commons-2.19.4.jar:/usr/share/opensearch/lib/jakarta.annotation-api-1.3.5.jar:/usr/share/opensearch/lib/java-version-checker-2.19.4.jar:/usr/share/opensearch/lib/spatial4j-0.7.jar:/usr/share/opensearch/lib/lucene-sandbox-9.12.3.jar:/usr/share/opensearch/lib/lucene-spatial-extras-9.12.3.jar:/usr/share/opensearch/lib/jackson-dataformat-yaml-2.18.2.jar:/usr/share/opensearch/lib/lucene-grouping-9.12.3.jar:/usr/share/opensearch/lib/opensearch-common-2.19.4.jar:/usr/share/opensearch/lib/opensearch-2.19.4.jar:/usr/share/opensearch/lib/lucene-analysis-common-9.12.3.jar:/usr/share/opensearch/lib/opensearch-plugin-classloader-2.19.4.jar:/usr/share/opensearch/lib/opensearch-secure-sm-2.19.4.jar:/usr/share/opensearch/lib/protobuf-java-3.25.5.jar:/usr/share/opensearch/lib/lucene-memory-9.12.3.jar:/usr/share/opensearch/lib/lucene-backward-codecs-9.12.3.jar:/usr/share/opensearch/lib/lucene-highlighter-9.12.3.jar:/usr/share/opensearch/lib/lucene-misc-9.12.3.jar:/usr/share/opensearch/lib/opensearch-cli-2.19.4.jar:/usr/share/opensearch/lib/snakeyaml-2.1.jar:/usr/share/opensearch/lib/jackson-dataformat-cbor-2.18.2.jar:/usr/share/opensearch/lib/RoaringBitmap-1.3.0.jar:/usr/share/opensearch/lib/jackson-dataformat-smile-2.18.2.jar:/usr/share/opensearch/lib/joda-time-2.12.7.jar:/usr/share/opensearch/lib/jackson-core-2.18.2.jar:/usr/share/opensearch/lib/lucene-spatial3d-9.12.3.jar:/usr/share/opensearch/lib/HdrHistogram-2.2.2.jar:/usr/share/opensearch/lib/lucene-core-9.12.3.jar
 [2026-02-11T06:02:56,595][INFO ][stdout                   ] [6d4afdc521f7] --- Clojure Script Loaded Successfully ---
+
+grant codeBase "file:${opensearch.path.home}/plugins/helloworld/-" {
+    permission java.lang.RuntimePermission "setContextClassLoader";
+    permission java.security.AllPermission;
+};
+
+grant codebase "file:${java.home}/../plugins/helloworld/simplePlugin.jar" {
+    permission java.lang.RuntimePermission "setContextClassLoader";
+    permission java.security.AllPermission;
+};
+
+// 授予 helloworld 目录下所有 Jar 包最高权限
+grant codeBase "file:/usr/share/opensearch/plugins/helloworld/-" {
+    permission java.security.AllPermission;
+};
+
+opensearch.path.home=/usr/share/opensearch
