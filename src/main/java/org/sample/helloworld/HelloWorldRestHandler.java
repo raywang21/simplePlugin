@@ -33,34 +33,37 @@ public class HelloWorldRestHandler extends BaseRestHandler {
     }
 
     private static Var loadClojureScriptInProd(String namespace, String functionName) {
-
-        ClassLoader originalTccl = Thread.currentThread().getContextClassLoader();
-        ClassLoader pluginClassLoader = HelloWorldRestHandler.class.getClassLoader();
-
-        try {
-            System.out.println("--- Loading " + namespace + " : " + functionName + " ---");
+        // 显式强制转换为 PrivilegedAction<Var>，消除歧义
+        return AccessController.doPrivileged((PrivilegedAction<Var>) () -> {
             
-            // 1. 设置环境
-            Thread.currentThread().setContextClassLoader(pluginClassLoader);
+            ClassLoader originalTccl = Thread.currentThread().getContextClassLoader();
+            ClassLoader pluginClassLoader = HelloWorldRestHandler.class.getClassLoader();
 
-            // 2. 使用 RT.load 加载 (从 Classpath/resources)
-            // 注意：这里不需要 .clj 后缀，也不需要路径分隔符
-            // 假设文件在 resources/helloworldhandler.clj
-            System.out.println("Loading Clojure script from: ");
-            System.out.println(System.getProperty("java.class.path"));
-            RT.load(namespace);
-            System.out.println("--- Clojure Script Loaded Successfully ---");
-            // 3. 获取 Var
-            return RT.var(namespace, functionName);
+            try {
+                System.out.println("--- Loading " + namespace + " : " + functionName + " ---");
+                
+                // 1. 设置环境
+                Thread.currentThread().setContextClassLoader(pluginClassLoader);
 
-        } catch (Exception e) {
-            System.err.println("Failed to load Clojure script: " + namespace);
-            e.printStackTrace();
-            return null; // 加载失败返回 null，调用时需要检查
-        } finally {
-            // 4. 恢复环境
-            Thread.currentThread().setContextClassLoader(originalTccl);
-        }
+                // 2. 使用 RT.load 加载
+                System.out.println("Loading Clojure script from: ");
+                System.out.println(System.getProperty("java.class.path"));
+                
+                RT.load(namespace);
+                System.out.println("--- Clojure Script Loaded Successfully ---");
+                
+                // 3. 获取 Var
+                return RT.var(namespace, functionName);
+
+            } catch (Exception e) {
+                System.err.println("Failed to load Clojure script: " + namespace);
+                e.printStackTrace();
+                return null; // 加载失败返回 null
+            } finally {
+                // 4. 恢复环境
+                Thread.currentThread().setContextClassLoader(originalTccl);
+            }
+        });
     }
 
     @Override
