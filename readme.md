@@ -1,6 +1,9 @@
 
 # 编译插件
 ./gradlew clean build
+改成JDK11之后，gradle需要加上参数
+./gradlew clean build --warning-mode none
+
 
 # 拷贝windows下的文件到wsl2中的docker：
 ## 在wsl2中执行
@@ -196,6 +199,28 @@ java.lang.RuntimePermission "setContextClassLoader"（没有的话，在java中s
 虽然 OpenSearch 启动时会读取并验证 plugin-security.policy 的语法（你改错文件它就报错），但在实际的运行时权限检查（Runtime Check）中，它并没有把这个文件里的权限真正合并到 JVM 的 SecurityManager 中。
 
 这可能是该版本 OpenSearch Docker 镜像的一个 bug，或者是其内部类加载器实现的差异（没有将 PluginClassLoader 的 ProtectionDomain 正确绑定到策略）。
+
+## 查询opensearch github源代码，发现所有的plugin-descriptor.properties都写java.version=11
+把build.gradle中languageVersion = JavaLanguageVersion.of(21)改为11
+plugin-descriptor.properties中也指定11
+gradle重新编译后尝试，没有用
+
+## 最终发现
+即便我的插件拥有权限，但报错依然发生，因为：
+
+发起请求的线程（通常是 OpenSearch 的 Netty 网络线程）没有该权限，而你的插件代码只是在这个线程上执行。
+
+Java 的安全检查会检查整个调用栈：
+
+Netty 线程 -> 2. Security Filter -> 3. 你的插件代码
+当调用 Thread.getContextClassLoader() 时，JVM 会倒序检查栈上的每一层代码是否都有权限。如果底层的 Netty 线程没有这个权限，即使我的插件有，检查也会失败。
+
+解决方案：使用 AccessController.doPrivileged
+要解决这个问题，你需要在 Java 代码中将“敏感操作”包裹在 AccessController.doPrivileged 块中。这告诉 JVM：“忽略调用栈下面的权限，相信我（当前插件）拥有权限。”
+
+用AccessController.doPrivileged修改loadClojureScriptInDev函数之后，
+运行通过。
+### java security manager机制没有问题，只是需要用AccessController.doPrivileged来包裹。
 
 # 实践证明opensearch插件的依赖路径是插件根目录，而不是libs目录。
 无论对于2.17.0，还是对于2.19.4。

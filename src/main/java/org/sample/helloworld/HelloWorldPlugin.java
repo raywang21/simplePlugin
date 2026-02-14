@@ -34,7 +34,7 @@ public class HelloWorldPlugin extends Plugin implements ActionPlugin {
             e.printStackTrace();
         }
 
-        startNRepl();
+        //startNRepl();
     }
 
     private static void startNRepl() {

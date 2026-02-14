@@ -1,5 +1,9 @@
 package org.sample.helloworld;
 
+import java.security.AccessController;
+import java.security.PrivilegedAction;
+import java.security.PrivilegedExceptionAction;
+
 import clojure.lang.RT;
 import clojure.lang.Var;
 import org.opensearch.client.node.NodeClient;
@@ -82,28 +86,34 @@ public class HelloWorldRestHandler extends BaseRestHandler {
     * @throws Exception 加载失败抛出异常
     */
     private Var loadClojureScriptInDev(String scriptPath, String namespace, String functionName) throws Exception {
-        // 1. 在函数内部获取当前的类加载器
-        ClassLoader originalTccl = Thread.currentThread().getContextClassLoader();
-        ClassLoader pluginClassLoader = HelloWorldRestHandler.class.getClassLoader();
+        // 使用 doPrivileged 包裹所有需要特权的操作
+        // 使用 PrivilegedExceptionAction<Var> 允许抛出异常并返回 Var 对象
+        return AccessController.doPrivileged((PrivilegedExceptionAction<Var>) () -> {
+            
+            // 1. 在函数内部获取当前的类加载器
+            ClassLoader originalTccl = Thread.currentThread().getContextClassLoader();
+            ClassLoader pluginClassLoader = HelloWorldRestHandler.class.getClassLoader();
 
-        try {
-            // 2. 设置环境：将 TCCL 切换为插件类加载器
-            Thread.currentThread().setContextClassLoader(pluginClassLoader);
+            try {
+                // 2. 设置环境：将 TCCL 切换为插件类加载器
+                Thread.currentThread().setContextClassLoader(pluginClassLoader);
 
-            // 3. 打印调试信息
-            System.out.println("Loading Clojure script from file: " + scriptPath);
-            System.out.println("Working Directory: " + System.getProperty("user.dir"));
+                // 3. 打印调试信息
+                System.out.println("Loading Clojure script from file: " + scriptPath);
+                System.out.println("Working Directory: " + System.getProperty("user.dir"));
 
-            // 4. 加载脚本 (使用 load-file 加载磁盘上的文件)
-            RT.var("clojure.core", "load-file").invoke(scriptPath);
+                // 4. 加载脚本 (使用 load-file 加载磁盘上的文件)
+                RT.var("clojure.core", "load-file").invoke(scriptPath);
 
-            // 5. 获取并返回函数 Var (使用传入的 namespace 和 functionName)
-            return RT.var(namespace, functionName);
+                // 5. 获取并返回函数 Var (使用传入的 namespace 和 functionName)
+                // 这里直接 return Var 对象，与外层的 <Var> 泛型匹配
+                return RT.var(namespace, functionName);
 
-        } finally {
-            // 6. 恢复环境：无论成功或失败，都还原 TCCL
-            Thread.currentThread().setContextClassLoader(originalTccl);
-        }
+            } finally {
+                // 6. 恢复环境：无论成功或失败，都还原 TCCL
+                Thread.currentThread().setContextClassLoader(originalTccl);
+            }
+        });
     }
 
     @Override
